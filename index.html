@@ -791,12 +791,13 @@ Financial Position
 Bio Data &amp; Background
 </h2>
 </div>
-<div class="bg-white border border-slate-200/80 rounded-lg p-3.5 sm:p-5 space-y-3">
+<div class="bg-white border border-slate-200/80 rounded-lg p-3.5 sm:p-5 space-y-3.5">
 <!-- 4 Key Vitals Grid -->
 <div class="grid grid-cols-4 divide-x divide-slate-100 py-1.5 border-b border-slate-100 text-center">
 <div class="px-1 flex flex-col items-center justify-center">
 <span class="dossier-xs font-medium text-slate-500 uppercase block">Age</span>
 <span class="dossier-h3 font-bold text-slate-900 font-mono mt-0.5 block">23 Y</span>
+<span class="text-[9px] font-mono text-slate-400 mt-0.5 block">23 Feb 2003</span>
 </div>
 <div class="px-1 flex flex-col items-center justify-center">
 <span class="dossier-xs font-medium text-slate-500 uppercase block">Nation</span>
@@ -813,26 +814,35 @@ Bio Data &amp; Background
 </div>
 
 <!-- Detailed Records -->
-<div class="space-y-2.5 dossier-base">
-<div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
-<span class="dossier-xs font-semibold text-slate-400 uppercase shrink-0 w-28">Parents</span>
-<span class="text-slate-800 font-medium">Chandra Jith Anchalasseri <span class="text-slate-300 mx-1">•</span> Bindhu Kaithavalappil</span>
+<div class="divide-y divide-slate-100 dossier-base">
+<div class="py-2 first:pt-0 flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider shrink-0 w-32">Parents</span>
+<div class="text-slate-800 font-medium flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-0.5 sm:gap-x-2">
+<span><span class="text-slate-400 font-normal">Father:</span> Late Chandra Jith Anchalasseri</span>
+<span class="hidden sm:inline text-slate-300">•</span>
+<span><span class="text-slate-400 font-normal">Mother:</span> Bindhu Kaithavalappil</span>
 </div>
-<div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pt-2 border-t border-slate-50">
-<span class="dossier-xs font-semibold text-slate-400 uppercase shrink-0 w-28">Languages</span>
+</div>
+<div class="py-2 flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider shrink-0 w-32">Languages</span>
 <span class="text-slate-800 font-medium">Malayalam (Native), English (Fluent)</span>
 </div>
-<div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pt-2 border-t border-slate-50">
-<span class="dossier-xs font-semibold text-slate-400 uppercase shrink-0 w-28">Permanent Address</span>
+<div class="py-2 last:pb-0 flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2">
+<span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider shrink-0 w-32">Permanent Address</span>
 <span class="text-slate-800 font-medium">Anchalasseri House, Njarakkal, Vypin, Kerala, India - <span class="font-mono text-slate-600">682505</span></span>
 </div>
-<div class="pt-2 border-t border-slate-100">
-<details class="group w-full">
+</div>
+
+<!-- Collapsible Personal Outlook & Partner Note -->
+<details class="group w-full bg-slate-50/80 border border-slate-200/80 rounded-md px-3 py-2 transition-colors">
 <summary class="list-none cursor-pointer flex items-center justify-between gap-2 select-none">
-<span class="dossier-xs font-semibold text-slate-500 uppercase">Personal Outlook &amp; Partner Note</span>
-<span class="material-symbols-outlined text-[15px] text-slate-400 group-open:rotate-180 transition-transform duration-200 shrink-0">expand_more</span>
+<span class="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-slate-700 uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px] text-slate-500">info</span>
+Personal Outlook &amp; Partner Note
+</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400 group-open:rotate-180 transition-transform duration-200 shrink-0">expand_more</span>
 </summary>
-<div class="mt-2.5 pt-2 border-t border-slate-100 space-y-2 text-[11px] sm:text-[11.5px] text-slate-600 leading-relaxed">
+<div class="mt-2.5 pt-2 border-t border-slate-200/70 border-l-2 border-l-slate-300 pl-3 space-y-2 text-[11px] sm:text-[11.5px] text-slate-600 leading-relaxed">
 <p class="font-semibold text-slate-800">PLEASE NOTE:</p>
 <p>Parents seeking a traditionally settled, family-oriented and financially established groom for their daughter are kindly requested to excuse.</p>
 <p>I am 23, not yet settled, and currently exploring opportunities, taking risks and building my future. I am prepared to make difficult decisions, whether ethical or otherwise, to achieve my ambitions and make the most of my lifetime.</p>
@@ -841,8 +851,6 @@ Bio Data &amp; Background
 <p>Those who cannot relate to or respect this lifestyle and outlook are kindly requested to refrain from proceeding. Profiles that do not align will be declined</p>
 </div>
 </details>
-</div>
-</div>
 </div>
 </section>
 
