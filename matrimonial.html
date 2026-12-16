@@ -5,6 +5,23 @@
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <title>Velhari Sankaran, 23 | Matrimonial Profile</title>
 <meta content="Matrimonial profile, family background, and partner outlook of Velhari Sankaran." name="description"/>
+
+<!-- Open Graph / WhatsApp Link Preview -->
+<meta property="og:type" content="profile"/>
+<meta property="og:url" content="https://velharisankaran-ops.github.io/matrimonial.html"/>
+<meta property="og:title" content="Velhari Sankaran, 23 | Matrimonial Profile"/>
+<meta property="og:description" content="163 cm • 50 kg • Vypin, Kerala • Ezhava (Caste No Bar) • Independent outlook &amp; bio data."/>
+<meta property="og:image" content="https://velharisankaran-ops.github.io/assets/images/matrimony-portrait.webp"/>
+<meta property="og:image:secure_url" content="https://velharisankaran-ops.github.io/assets/images/matrimony-portrait.webp"/>
+<meta property="og:image:type" content="image/webp"/>
+<meta property="og:image:width" content="800"/>
+<meta property="og:image:height" content="1239"/>
+<meta property="og:image:alt" content="Velhari Sankaran"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Velhari Sankaran, 23 | Matrimonial Profile"/>
+<meta name="twitter:description" content="163 cm • 50 kg • Vypin, Kerala • Ezhava (Caste No Bar)."/>
+<meta name="twitter:image" content="https://velharisankaran-ops.github.io/assets/images/matrimony-portrait.webp"/>
+
 <script>
         (function() {
             try {
@@ -52,31 +69,43 @@
 <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
 Matrimonial
 </span>
-<a href="https://wa.me/919567092833?text=Hi%20Velhari,%20connecting%20regarding%20your%20matrimonial%20profile" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900">
-Connect
-</a>
+<button type="button" onclick="shareProfile()" id="share-btn" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-950 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">share</span>
+<span id="share-label">Share</span>
+</button>
 </div>
 </header>
 
 <main class="max-w-md mx-auto px-3 pt-3 sm:pt-5 space-y-3.5">
 
-<!-- TINDER-STYLE HERO PHOTO CARD WITH STORY BARS -->
-<section class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200/60 select-none">
+<!-- TINDER-STYLE HERO PHOTO CARD WITH STORY BARS & SWIPE -->
+<section class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200/60 select-none" id="hero-card">
 <!-- Story Progress Bars -->
 <div class="absolute top-2.5 inset-x-3 z-20 flex gap-1.5" id="story-bars">
-<button type="button" onclick="setSlide(0)" aria-label="Photo 1" class="h-1 flex-1 rounded-full bg-white transition-opacity duration-200"></button>
-<button type="button" onclick="setSlide(1)" aria-label="Photo 2" class="h-1 flex-1 rounded-full bg-white/40 transition-opacity duration-200"></button>
-<button type="button" onclick="setSlide(2)" aria-label="Photo 3" class="h-1 flex-1 rounded-full bg-white/40 transition-opacity duration-200"></button>
+<button type="button" onclick="setSlide(0)" aria-label="Photo 1" class="h-1 flex-1 rounded-full bg-white transition-opacity duration-200 cursor-pointer"></button>
+<button type="button" onclick="setSlide(1)" aria-label="Photo 2" class="h-1 flex-1 rounded-full bg-white/40 transition-opacity duration-200 cursor-pointer"></button>
+<button type="button" onclick="setSlide(2)" aria-label="Photo 3" class="h-1 flex-1 rounded-full bg-white/40 transition-opacity duration-200 cursor-pointer"></button>
 </div>
 
 <!-- Photo Viewport -->
 <div class="relative aspect-[3/4] w-full bg-slate-100">
 <img id="hero-img" src="assets/images/matrimony-portrait.webp" alt="Velhari Sankaran" class="w-full h-full object-cover object-top transition-opacity duration-200" />
+
 <!-- Tap Zones (Left / Right) -->
-<button type="button" onclick="prevSlide()" aria-label="Previous photo" class="absolute inset-y-0 left-0 w-1/3 z-10 cursor-pointer focus:outline-none"></button>
-<button type="button" onclick="nextSlide()" aria-label="Next photo" class="absolute inset-y-0 right-0 w-1/3 z-10 cursor-pointer focus:outline-none"></button>
+<button type="button" onclick="prevSlide()" aria-label="Previous photo" class="absolute inset-y-0 left-0 w-1/3 z-10 cursor-pointer focus:outline-none flex items-center justify-start pl-2">
+<span class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/35 text-white/90 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</span>
+</button>
+<button type="button" onclick="nextSlide()" aria-label="Next photo" class="absolute inset-y-0 right-0 w-1/3 z-10 cursor-pointer focus:outline-none flex items-center justify-end pr-2">
+<span class="hidden sm:inline-flex items-center justify-center w-7 h-7 rounded-full bg-black/35 text-white/90 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</span>
+</button>
+
 <!-- Bottom Gradient Overlay -->
 <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/85 via-black/45 to-transparent pointer-events-none"></div>
+
 <!-- Overlay Identity -->
 <div class="absolute bottom-3.5 inset-x-4 z-10 text-white pointer-events-none">
 <div class="flex items-center gap-2">
@@ -91,7 +120,7 @@ Connect
 <span class="material-symbols-outlined text-[14px]">straighten</span> 163 cm • 50 kg
 </span>
 </div>
-<p id="photo-caption" class="mt-1 text-[10px] font-mono uppercase tracking-wider text-white/70">Portrait (1 / 3) • Tap left/right</p>
+<p id="photo-caption" class="mt-1 text-[10px] font-mono uppercase tracking-wider text-white/75">1 / 3 • Portrait</p>
 </div>
 </div>
 </section>
@@ -125,12 +154,12 @@ Malayalam &amp; English
 </section>
 
 <!-- PARTNER NOTE / OUTLOOK -->
-<section class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-2.5" id="partner-note">
+<section class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-3" id="partner-note">
 <div class="flex items-center justify-between">
 <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">About &amp; Partner Outlook</h2>
 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/70">Read Before Connecting</span>
 </div>
-<div class="border-l-2 border-rose-400 pl-3 space-y-2 text-[12px] text-slate-700 leading-relaxed">
+<div class="bg-rose-50/35 rounded-xl p-3.5 border-l-2 border-rose-400 space-y-2.5 text-[12.5px] text-slate-700 leading-[1.65]">
 <p class="font-bold text-slate-900">PLEASE NOTE:</p>
 <p>Parents seeking a traditionally settled, family-oriented and financially established groom for their daughter are kindly requested to excuse.</p>
 <p>I am 23, not yet settled, and currently exploring opportunities, taking risks and building my future. I am prepared to make difficult decisions, whether ethical or otherwise, to achieve my ambitions and make the most of my lifetime.</p>
@@ -162,7 +191,7 @@ Malayalam &amp; English
 </div>
 <div class="py-2 flex justify-between gap-3">
 <span class="text-slate-400 font-medium">Suddha Jadhagam</span>
-<span class="text-slate-800 font-semibold text-right">Don't know</span>
+<span class="text-slate-800 font-semibold text-right">Not Checked</span>
 </div>
 <div class="py-2 last:pb-0 flex justify-between gap-3">
 <span class="text-slate-400 font-medium">Dosham</span>
@@ -177,7 +206,7 @@ Malayalam &amp; English
 <div class="divide-y divide-slate-100 text-[12px]">
 <div class="py-2 first:pt-0 flex flex-col gap-0.5">
 <span class="text-slate-400 font-medium text-[11px]">Full Name</span>
-<span class="text-slate-800 font-semibold font-mono text-[11px]">Velhari Sankaran Chandra Jith ANCHALASSERI BAHULEYAN</span>
+<span class="text-slate-800 font-semibold text-[12px]">Velhari Sankaran Chandra Jith Anchalasseri Bahuleyan</span>
 </div>
 <div class="py-2 flex justify-between gap-3">
 <span class="text-slate-400 font-medium">Father</span>
@@ -194,17 +223,20 @@ Malayalam &amp; English
 </div>
 </section>
 
-<!-- PHOTO GALLERY PREVIEW -->
+<!-- ALL PHOTOS THUMBNAIL GRID -->
 <section class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-2.5" id="photos">
+<div class="flex items-center justify-between">
 <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">All Photos</h2>
-<div class="grid grid-cols-3 gap-2">
-<button type="button" onclick="setSlide(0); window.scrollTo({top: 0, behavior: 'smooth'});" class="rounded-xl overflow-hidden aspect-[3/4] border border-slate-200 bg-slate-100 focus:outline-none">
+<span class="text-[10px] text-slate-400 font-medium">Tap to view full photo</span>
+</div>
+<div class="grid grid-cols-3 gap-2" id="thumb-grid">
+<button type="button" onclick="openLightbox(0)" class="rounded-xl overflow-hidden aspect-[3/4] border border-slate-200 bg-slate-100 ring-2 ring-rose-500 ring-offset-1 focus:outline-none cursor-pointer transition-all">
 <img src="assets/images/matrimony-portrait.webp" alt="Portrait" class="w-full h-full object-cover object-top" loading="lazy" />
 </button>
-<button type="button" onclick="setSlide(1); window.scrollTo({top: 0, behavior: 'smooth'});" class="rounded-xl overflow-hidden aspect-[3/4] border border-slate-200 bg-slate-100 focus:outline-none">
-<img src="assets/images/matrimony-solo.webp" alt="Outdoor Portrait" class="w-full h-full object-cover object-top" loading="lazy" />
+<button type="button" onclick="openLightbox(1)" class="rounded-xl overflow-hidden aspect-[3/4] border border-slate-200 bg-slate-100 focus:outline-none cursor-pointer transition-all">
+<img src="assets/images/matrimony-solo.webp" alt="Full Length" class="w-full h-full object-cover object-top" loading="lazy" />
 </button>
-<button type="button" onclick="setSlide(2); window.scrollTo({top: 0, behavior: 'smooth'});" class="rounded-xl overflow-hidden aspect-[3/4] border border-slate-200 bg-slate-100 focus:outline-none">
+<button type="button" onclick="openLightbox(2)" class="rounded-xl overflow-hidden aspect-[3/4] border border-slate-200 bg-slate-100 focus:outline-none cursor-pointer transition-all">
 <img src="assets/images/matrimony-family.webp" alt="With Mother & Brother" class="w-full h-full object-cover object-top" loading="lazy" />
 </button>
 </div>
@@ -215,41 +247,120 @@ Malayalam &amp; English
 <!-- Floating Bottom Action Bar -->
 <div class="fixed bottom-4 inset-x-0 z-30 pointer-events-none">
 <div class="max-w-md mx-auto px-4 flex items-center justify-center gap-3 pointer-events-auto">
-<a href="index.html" class="h-12 px-4 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center gap-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors" title="Back to Portfolio">
-<span class="material-symbols-outlined text-[18px] text-slate-500">work</span>
-<span>Portfolio</span>
-</a>
-<a href="mailto:velharisankaran@gmail.com" class="h-12 px-4 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center gap-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors" title="Email">
+<a href="mailto:velharisankaran@gmail.com" class="h-12 px-5 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center gap-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors" title="Email">
 <span class="material-symbols-outlined text-[18px] text-blue-600">mail</span>
 <span>Email</span>
 </a>
-<a href="https://wa.me/919567092833?text=Hi%20Velhari,%20connecting%20regarding%20your%20matrimonial%20profile" target="_blank" rel="noopener noreferrer" class="h-12 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 shadow-lg flex items-center justify-center gap-1.5 text-xs font-bold text-white transition-colors" title="WhatsApp">
+<a href="https://wa.me/919567092833?text=Hi%20Velhari,%20connecting%20regarding%20your%20matrimonial%20profile" target="_blank" rel="noopener noreferrer" class="h-12 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 shadow-lg flex items-center justify-center gap-2 text-xs font-bold text-white transition-colors" title="WhatsApp">
 <span class="material-symbols-outlined text-[18px]">chat</span>
 <span>WhatsApp</span>
 </a>
 </div>
 </div>
 
+<!-- Fullscreen Lightbox Modal -->
+<div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden flex-col items-center justify-center p-4 select-none" onclick="if(event.target === this) closeLightbox()">
+<button type="button" onclick="closeLightbox()" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="relative max-w-lg w-full flex items-center justify-center">
+<button type="button" onclick="stepLightbox(-1)" aria-label="Previous" class="absolute left-1 sm:-left-12 w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">chevron_left</span>
+</button>
+<img id="lightbox-img" src="" alt="Full photo" class="max-h-[82vh] w-auto max-w-full rounded-xl object-contain" />
+<button type="button" onclick="stepLightbox(1)" aria-label="Next" class="absolute right-1 sm:-right-12 w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">chevron_right</span>
+</button>
+</div>
+<p id="lightbox-caption" class="mt-3 text-xs font-medium text-white/80"></p>
+</div>
+
 <script>
 const slides = [
-    { src: 'assets/images/matrimony-portrait.webp', caption: 'Portrait (1 / 3) • Tap left/right' },
-    { src: 'assets/images/matrimony-solo.webp', caption: 'Full Length (2 / 3) • Tap left/right' },
-    { src: 'assets/images/matrimony-family.webp', caption: 'With Mother & Brother (3 / 3) • Tap left/right' }
+    { src: 'assets/images/matrimony-portrait.webp', caption: '1 / 3 • Portrait', pos: 'object-top' },
+    { src: 'assets/images/matrimony-solo.webp', caption: '2 / 3 • Full Length', pos: 'object-top' },
+    { src: 'assets/images/matrimony-family.webp', caption: '3 / 3 • With Mother & Brother', pos: 'object-center' }
 ];
 let currentSlide = 0;
 
 function setSlide(idx) {
     currentSlide = (idx + slides.length) % slides.length;
-    document.getElementById('hero-img').src = slides[currentSlide].src;
+    const heroImg = document.getElementById('hero-img');
+    heroImg.src = slides[currentSlide].src;
+    heroImg.classList.remove('object-top', 'object-center');
+    heroImg.classList.add(slides[currentSlide].pos);
     document.getElementById('photo-caption').textContent = slides[currentSlide].caption;
+
     const bars = document.getElementById('story-bars').children;
+    const thumbs = document.getElementById('thumb-grid').children;
     for (let i = 0; i < bars.length; i++) {
-        bars[i].classList.toggle('bg-white', i === currentSlide);
-        bars[i].classList.toggle('bg-white/40', i !== currentSlide);
+        const active = i === currentSlide;
+        bars[i].classList.toggle('bg-white', active);
+        bars[i].classList.toggle('bg-white/40', !active);
+        thumbs[i].classList.toggle('ring-2', active);
+        thumbs[i].classList.toggle('ring-rose-500', active);
+        thumbs[i].classList.toggle('ring-offset-1', active);
     }
 }
 function nextSlide() { setSlide(currentSlide + 1); }
 function prevSlide() { setSlide(currentSlide - 1); }
+
+// Touch swipe support on hero card
+let touchStartX = 0;
+const heroCard = document.getElementById('hero-card');
+heroCard.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+heroCard.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 40) {
+        if (diff < 0) nextSlide();
+        else prevSlide();
+    }
+}, { passive: true });
+
+// Lightbox
+function openLightbox(idx) {
+    setSlide(idx);
+    const lb = document.getElementById('lightbox');
+    document.getElementById('lightbox-img').src = slides[currentSlide].src;
+    document.getElementById('lightbox-caption').textContent = slides[currentSlide].caption;
+    lb.classList.remove('hidden');
+    lb.classList.add('flex');
+}
+function closeLightbox() {
+    const lb = document.getElementById('lightbox');
+    lb.classList.add('hidden');
+    lb.classList.remove('flex');
+}
+function stepLightbox(delta) {
+    setSlide(currentSlide + delta);
+    document.getElementById('lightbox-img').src = slides[currentSlide].src;
+    document.getElementById('lightbox-caption').textContent = slides[currentSlide].caption;
+}
+document.addEventListener('keydown', (e) => {
+    if (document.getElementById('lightbox').classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') stepLightbox(1);
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+});
+
+// Share / Copy URL
+async function shareProfile() {
+    const url = window.location.href;
+    if (navigator.share) {
+        try {
+            await navigator.share({ title: 'Velhari Sankaran | Matrimonial Profile', url: url });
+            return;
+        } catch (e) {}
+    }
+    try {
+        await navigator.clipboard.writeText(url);
+        const label = document.getElementById('share-label');
+        label.textContent = 'Copied!';
+        setTimeout(() => { label.textContent = 'Share'; }, 2000);
+    } catch (e) {}
+}
 </script>
 </body>
 </html>
