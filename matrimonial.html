@@ -80,11 +80,13 @@ Matrimonial
 
 <!-- TINDER-STYLE HERO PHOTO CARD WITH STORY BARS & SWIPE -->
 <section class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-lg border border-slate-200/60 select-none" id="hero-card">
+<!-- Top Scrim for Story Bars Visibility -->
+<div class="absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/35 via-black/15 to-transparent z-10 pointer-events-none"></div>
 <!-- Story Progress Bars -->
 <div class="absolute top-2.5 inset-x-3 z-20 flex gap-1.5" id="story-bars">
-<button type="button" onclick="setSlide(0)" aria-label="Photo 1" class="h-1 flex-1 rounded-full bg-white transition-opacity duration-200 cursor-pointer"></button>
-<button type="button" onclick="setSlide(1)" aria-label="Photo 2" class="h-1 flex-1 rounded-full bg-white/40 transition-opacity duration-200 cursor-pointer"></button>
-<button type="button" onclick="setSlide(2)" aria-label="Photo 3" class="h-1 flex-1 rounded-full bg-white/40 transition-opacity duration-200 cursor-pointer"></button>
+<button type="button" onclick="setSlide(0)" aria-label="Photo 1" class="h-1 flex-1 rounded-full bg-white shadow-sm transition-opacity duration-200 cursor-pointer"></button>
+<button type="button" onclick="setSlide(1)" aria-label="Photo 2" class="h-1 flex-1 rounded-full bg-white/45 shadow-sm transition-opacity duration-200 cursor-pointer"></button>
+<button type="button" onclick="setSlide(2)" aria-label="Photo 3" class="h-1 flex-1 rounded-full bg-white/45 shadow-sm transition-opacity duration-200 cursor-pointer"></button>
 </div>
 
 <!-- Photo Viewport -->
@@ -296,7 +298,7 @@ function setSlide(idx) {
     for (let i = 0; i < bars.length; i++) {
         const active = i === currentSlide;
         bars[i].classList.toggle('bg-white', active);
-        bars[i].classList.toggle('bg-white/40', !active);
+        bars[i].classList.toggle('bg-white/45', !active);
         thumbs[i].classList.toggle('ring-2', active);
         thumbs[i].classList.toggle('ring-rose-500', active);
         thumbs[i].classList.toggle('ring-offset-1', active);
