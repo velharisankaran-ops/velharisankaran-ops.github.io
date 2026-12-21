@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Velhari Sankaran | Financial Summary &amp; Admin</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            fontFamily: {
+                sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                mono: ['JetBrains Mono', 'monospace']
+            }
+        }
+    }
+};
+</script>
+<style>
+body { background-color: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body class="min-h-screen pb-24 antialiased">
+
+<!-- Top Header -->
+<header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+<div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<a href="../index.html" class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 shrink-0" title="Back to Portfolio">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</a>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Financial Summary</h1>
+<span id="mode-badge" class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-mono font-semibold uppercase shrink-0">View</span>
+</div>
+<p id="data-status" class="text-[10px] font-mono text-slate-400 truncate">Loading data...</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<button type="button" id="add-btn" onclick="openAddModal()" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span class="hidden sm:inline">Add Entry</span>
+<span class="sm:hidden">Add</span>
+</button>
+<button type="button" id="admin-btn" onclick="toggleAdmin()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+<span class="material-symbols-outlined text-[15px]" id="admin-icon">lock</span>
+<span id="admin-label">Admin</span>
+</button>
+</div>
+</div>
+</header>
+
+<main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 space-y-5">
+
+<!-- Admin Sync Toolbar (Visible when unlocked) -->
+<section id="admin-toolbar" class="hidden bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+<div class="flex items-center gap-2 text-amber-900 font-medium">
+<span class="material-symbols-outlined text-[16px] text-amber-600">edit_note</span>
+<span>Admin mode active — changes save to this browser. Export JSON to sync to GitHub.</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5">
+<button type="button" onclick="exportJSON()" class="px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100 cursor-pointer">Download JSON</button>
+<button type="button" onclick="copyJSON()" id="copy-json-btn" class="px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100 cursor-pointer">Copy JSON</button>
+<button type="button" onclick="resetToRepo()" class="px-2.5 py-1 rounded-md bg-white border border-rose-200 text-rose-700 font-semibold hover:bg-rose-50 cursor-pointer">Reset</button>
+</div>
+</section>
+
+<!-- Top KPI Strip -->
+<section class="grid grid-cols-3 gap-2.5 sm:gap-4">
+<div class="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4">
+<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Assets</span>
+<span id="kpi-assets" class="font-mono text-sm sm:text-lg font-extrabold text-emerald-700 mt-1 block truncate">₹0</span>
+</div>
+<div class="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4">
+<span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 block">Liabilities</span>
+<span id="kpi-liabilities" class="font-mono text-sm sm:text-lg font-extrabold text-rose-700 mt-1 block truncate">₹0</span>
+</div>
+<div class="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4">
+<span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Net Worth</span>
+<span id="kpi-net" class="font-mono text-sm sm:text-lg font-extrabold text-slate-900 mt-1 block truncate">₹0</span>
+</div>
+</section>
+
+<!-- Assets & Liabilities 2-Column Layout -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
+<!-- Left Column: Liquid + Invested -->
+<div class="space-y-4">
+<div id="card-liquid"></div>
+<div id="card-invested"></div>
+</div>
+<!-- Right Column: Loans + Credit Cards -->
+<div class="space-y-4">
+<div id="card-loans"></div>
+<div id="card-cc"></div>
+</div>
+</section>
+
+<!-- Receivables & Payables -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
+<div id="card-lended"></div>
+<div id="card-borrowed"></div>
+</section>
+
+<!-- Income & Expenses -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
+<div id="card-income"></div>
+<div id="card-expense"></div>
+</section>
+
+</main>
+
+<!-- Drill-Down Transactions Modal -->
+<div id="tx-modal" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target === this) closeTxModal()">
+<div class="bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+<div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<h3 id="tx-modal-title" class="text-sm font-bold text-slate-900 truncate">Transactions</h3>
+<p id="tx-modal-sub" class="text-[11px] font-mono text-slate-500"></p>
+</div>
+<button type="button" onclick="closeTxModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div id="tx-modal-body" class="p-3 sm:p-4 overflow-y-auto divide-y divide-slate-100"></div>
+</div>
+</div>
+
+<!-- Add Transaction Modal -->
+<div id="add-modal" class="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target === this) closeAddModal()">
+<div class="bg-white border border-slate-200 rounded-t-2xl sm:rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+<div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+<h3 class="text-sm font-bold text-slate-900">Record Transaction</h3>
+<button type="button" onclick="closeAddModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<form id="add-form" onsubmit="saveTransaction(event)" class="p-4 space-y-3 overflow-y-auto text-xs">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Date</label>
+<input type="date" id="f-date" required class="w-full rounded-lg border-slate-200 text-xs" />
+</div>
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Type</label>
+<select id="f-type" required class="w-full rounded-lg border-slate-200 text-xs">
+<option value="Debit">Debit (Spent / Paid)</option>
+<option value="Credit">Credit (Received / Borrowed)</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Amount (₹)</label>
+<input type="number" step="0.01" min="0.01" id="f-amount" required placeholder="0.00" class="w-full rounded-lg border-slate-200 text-xs font-mono" />
+</div>
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Account</label>
+<select id="f-account" onchange="toggleNewAccount(this.value)" required class="w-full rounded-lg border-slate-200 text-xs"></select>
+</div>
+</div>
+<div id="new-acc-wrap" class="hidden grid grid-cols-2 gap-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">New Account Name</label>
+<input type="text" id="f-new-acc" placeholder="e.g. Airtel Bank Account" class="w-full rounded-lg border-slate-200 text-xs" />
+</div>
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Account Type</label>
+<select id="f-new-cat" class="w-full rounded-lg border-slate-200 text-xs">
+<option value="Savings Account">Savings Account</option>
+<option value="Wallet">Wallet</option>
+<option value="Cash">Cash</option>
+<option value="Investment">Investment</option>
+<option value="Loan Account">Loan Account</option>
+<option value="Credit Card">Credit Card</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Category</label>
+<select id="f-category" class="w-full rounded-lg border-slate-200 text-xs">
+<option value="Expense">Expense</option>
+<option value="Income">Income</option>
+<option value="Transfer">Transfer</option>
+<option value="Assets">Assets</option>
+<option value="Liabilities">Liabilities</option>
+</select>
+</div>
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Subcategory</label>
+<input type="text" id="f-sub" placeholder="e.g. Food, EMI, Salary" class="w-full rounded-lg border-slate-200 text-xs" />
+</div>
+</div>
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Person / Sub-item (Optional)</label>
+<input type="text" id="f-subsub" placeholder="e.g. Lender or Borrower name" class="w-full rounded-lg border-slate-200 text-xs" />
+</div>
+<div>
+<label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Particulars / Note</label>
+<input type="text" id="f-note" placeholder="Short description" class="w-full rounded-lg border-slate-200 text-xs" />
+</div>
+<div class="pt-2 flex justify-end gap-2">
+<button type="button" onclick="closeAddModal()" class="px-3.5 py-2 rounded-lg border border-slate-200 text-slate-600 font-semibold cursor-pointer">Cancel</button>
+<button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">Save Entry</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+const STORAGE_KEY = 'vs_finances_v1';
+const ADMIN_PIN = '2026';
+let db = { updated_at: '', accounts: [], transactions: [] };
+let isAdmin = sessionStorage.getItem('vs_admin_unlocked') === '1';
+
+function fmtINR(num) {
+    const val = Number(num) || 0;
+    const sign = val < 0 ? '-' : '';
+    const abs = Math.abs(val);
+    return sign + '₹' + abs.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function updateAdminUI() {
+    const addBtn = document.getElementById('add-btn');
+    const toolbar = document.getElementById('admin-toolbar');
+    const badge = document.getElementById('mode-badge');
+    const icon = document.getElementById('admin-icon');
+    const label = document.getElementById('admin-label');
+    if (isAdmin) {
+        addBtn.classList.remove('hidden');
+        addBtn.classList.add('inline-flex');
+        toolbar.classList.remove('hidden');
+        badge.textContent = 'Admin';
+        badge.className = 'px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-mono font-semibold uppercase shrink-0';
+        icon.textContent = 'lock_open';
+        label.textContent = 'Lock';
+    } else {
+        addBtn.classList.add('hidden');
+        addBtn.classList.remove('inline-flex');
+        toolbar.classList.add('hidden');
+        badge.textContent = 'View';
+        badge.className = 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-mono font-semibold uppercase shrink-0';
+        icon.textContent = 'lock';
+        label.textContent = 'Admin';
+    }
+}
+
+function toggleAdmin() {
+    if (isAdmin) {
+        isAdmin = false;
+        sessionStorage.removeItem('vs_admin_unlocked');
+        updateAdminUI();
+        return;
+    }
+    const pin = prompt('Enter Admin PIN (default: 2026):');
+    if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        sessionStorage.setItem('vs_admin_unlocked', '1');
+        updateAdminUI();
+    } else if (pin !== null) {
+        alert('Incorrect PIN.');
+    }
+}
+
+async function loadData() {
+    const localRaw = localStorage.getItem(STORAGE_KEY);
+    if (localRaw) {
+        try {
+            db = JSON.parse(localRaw);
+            document.getElementById('data-status').textContent = `Local browser edits • ${db.transactions.length} txns`;
+            renderAll();
+            return;
+        } catch (e) {}
+    }
+    try {
+        const res = await fetch('../data/finances.json?t=' + Date.now());
+        db = await res.json();
+        document.getElementById('data-status').textContent = `GitHub data (${db.updated_at || 'latest'}) • ${db.transactions.length} txns`;
+        renderAll();
+    } catch (e) {
+        document.getElementById('data-status').textContent = 'Failed to load data/finances.json';
+    }
+}
+
+function saveLocal() {
+    db.updated_at = new Date().toISOString().slice(0, 10);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    document.getElementById('data-status').textContent = `Local browser edits • ${db.transactions.length} txns`;
+    renderAll();
+}
+
+function renderCard(targetId, title, subtitle, rows, contextType, totalVal, totalColorClass) {
+    const el = document.getElementById(targetId);
+    const mobileRows = rows.length ? rows.map(r => `
+        <div onclick="openTxModal('${contextType}', '${encodeURIComponent(r.name)}')" class="px-3.5 py-2.5 hover:bg-slate-50 active:bg-slate-100 cursor-pointer flex items-center justify-between gap-3">
+            <div class="min-w-0">
+                <p class="text-xs font-semibold text-slate-800 truncate">${r.name}</p>
+                <p class="text-[10px] font-mono text-slate-400">Cr ${fmtINR(r.col2)} • Dr ${fmtINR(r.col3)}</p>
+            </div>
+            <span class="font-mono text-xs font-bold ${r.balance < 0 ? 'text-rose-600' : 'text-slate-900'} shrink-0">${fmtINR(r.balance)}</span>
+        </div>
+    `).join('') : `<div class="p-4 text-center text-xs text-slate-400">No entries</div>`;
+
+    el.innerHTML = `
+        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-xs">
+            <div class="px-3.5 py-2.5 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xs font-bold text-slate-900">${title}</h2>
+                    <p class="text-[10px] text-slate-400">${subtitle}</p>
+                </div>
+                <span class="font-mono text-xs font-extrabold ${totalColorClass}">${fmtINR(totalVal)}</span>
+            </div>
+            <div class="divide-y divide-slate-100">${mobileRows}</div>
+        </div>
+    `;
+}
+
+function renderAll() {
+    const accCat = {};
+    db.accounts.forEach(a => { accCat[a.name] = a.category; });
+
+    const accTotals = {};
+    db.accounts.forEach(a => { accTotals[a.name] = { cr: 0, dr: 0 }; });
+
+    const incMap = {};
+    const expMap = {};
+    const lendedMap = {};
+    const borrowedMap = {};
+
+    db.transactions.forEach(t => {
+        if (t.account) {
+            if (!accTotals[t.account]) accTotals[t.account] = { cr: 0, dr: 0 };
+            if (t.type === 'Credit') accTotals[t.account].cr += t.amount;
+            else accTotals[t.account].dr += t.amount;
+        }
+        const cat = (t.category || '').toLowerCase();
+        const sub = t.subcategory || 'General';
+        const subsub = t.sub_subcategory || '';
+
+        if (cat === 'income' && t.type === 'Credit') {
+            incMap[sub] = (incMap[sub] || 0) + t.amount;
+        } else if ((cat === 'expense' || cat === 'expenses') && t.type === 'Debit') {
+            expMap[sub] = (expMap[sub] || 0) + t.amount;
+        } else if (cat === 'assets' && sub === 'Lent to Others' && subsub) {
+            if (!lendedMap[subsub]) lendedMap[subsub] = { cr: 0, dr: 0 };
+            if (t.type === 'Debit') lendedMap[subsub].dr += t.amount;
+            else lendedMap[subsub].cr += t.amount;
+        } else if (cat === 'liabilities' && sub.indexOf('Personal Borrowing') === 0 && subsub) {
+            if (!borrowedMap[subsub]) borrowedMap[subsub] = { cr: 0, dr: 0 };
+            if (t.type === 'Credit') borrowedMap[subsub].cr += t.amount;
+            else borrowedMap[subsub].dr += t.amount;
+        }
+    });
+
+    const liquidRows = [], investedRows = [], loanRows = [], ccRows = [];
+    let liquidTotal = 0, investedTotal = 0, loanTotal = 0, ccTotal = 0;
+
+    Object.keys(accTotals).sort().forEach(name => {
+        const c = accCat[name] || 'Savings Account';
+        const d = accTotals[name];
+        if (c === 'Loan Account') {
+            const bal = d.dr - d.cr;
+            if (Math.abs(bal) > 0.01 || d.dr > 0) {
+                loanTotal += bal;
+                loanRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
+            }
+        } else if (c === 'Credit Card') {
+            const bal = d.dr - d.cr;
+            if (Math.abs(bal) > 0.01 || d.dr > 0) {
+                ccTotal += bal;
+                ccRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
+            }
+        } else if (c === 'Investment') {
+            const bal = d.cr - d.dr;
+            investedTotal += bal;
+            investedRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
+        } else {
+            const bal = d.cr - d.dr;
+            liquidTotal += bal;
+            liquidRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
+        }
+    });
+
+    const lendedRows = Object.keys(lendedMap).sort().map(k => {
+        const d = lendedMap[k];
+        return { name: k, col2: d.cr, col3: d.dr, balance: d.dr - d.cr };
+    });
+    const lendedTotal = lendedRows.reduce((s, r) => s + r.balance, 0);
+
+    const borrowedRows = Object.keys(borrowedMap).sort().map(k => {
+        const d = borrowedMap[k];
+        return { name: k, col2: d.cr, col3: d.dr, balance: d.cr - d.dr };
+    });
+    const borrowedTotal = borrowedRows.reduce((s, r) => s + r.balance, 0);
+
+    const incRows = Object.keys(incMap).sort().map(k => ({ name: k, col2: incMap[k], col3: 0, balance: incMap[k] }));
+    const incTotal = incRows.reduce((s, r) => s + r.balance, 0);
+
+    const expRows = Object.keys(expMap).sort().map(k => ({ name: k, col2: 0, col3: expMap[k], balance: expMap[k] }));
+    const expTotal = expRows.reduce((s, r) => s + r.balance, 0);
+
+    const totalAssets = liquidTotal + investedTotal + lendedTotal;
+    const totalLiab = loanTotal + ccTotal + borrowedTotal;
+    const netWorth = totalAssets - totalLiab;
+
+    document.getElementById('kpi-assets').textContent = fmtINR(totalAssets);
+    document.getElementById('kpi-liabilities').textContent = fmtINR(totalLiab);
+    const netEl = document.getElementById('kpi-net');
+    netEl.textContent = fmtINR(netWorth);
+    netEl.className = `font-mono text-sm sm:text-lg font-extrabold mt-1 block truncate ${netWorth >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+
+    renderCard('card-liquid', 'Current Accounts', 'Liquid & Cash', liquidRows, 'account', liquidTotal, 'text-emerald-700');
+    renderCard('card-invested', 'Invested Accounts', 'Fixed & Locked', investedRows, 'account', investedTotal, 'text-emerald-700');
+    renderCard('card-loans', 'Loan Accounts', 'Term Loans & EMIs', loanRows, 'account', loanTotal, 'text-rose-700');
+    renderCard('card-cc', 'Credit Cards', 'Payable Balances', ccRows, 'account', ccTotal, 'text-rose-700');
+    renderCard('card-lended', 'Lended Money', 'Receivables', lendedRows, 'lended', lendedTotal, 'text-slate-900');
+    renderCard('card-borrowed', 'Personal Borrowings', 'Payables', borrowedRows, 'borrowed', borrowedTotal, 'text-rose-700');
+    renderCard('card-income', 'Income', 'By Category', incRows, 'income', incTotal, 'text-emerald-700');
+    renderCard('card-expense', 'Expenses', 'By Category', expRows, 'expense', expTotal, 'text-rose-700');
+}
+
+function openTxModal(contextType, encodedName) {
+    const name = decodeURIComponent(encodedName);
+    let list = [];
+    if (contextType === 'account') list = db.transactions.filter(t => t.account === name);
+    else if (contextType === 'lended') list = db.transactions.filter(t => t.sub_subcategory === name && t.subcategory === 'Lent to Others');
+    else if (contextType === 'borrowed') list = db.transactions.filter(t => t.sub_subcategory === name && (t.subcategory || '').indexOf('Personal Borrowing') === 0);
+    else if (contextType === 'income') list = db.transactions.filter(t => (t.category || '').toLowerCase() === 'income' && (t.subcategory || 'General') === name);
+    else if (contextType === 'expense') list = db.transactions.filter(t => ((t.category || '').toLowerCase() === 'expense' || (t.category || '').toLowerCase() === 'expenses') && (t.subcategory || 'General') === name);
+
+    list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    document.getElementById('tx-modal-title').textContent = name;
+    document.getElementById('tx-modal-sub').textContent = `${list.length} transactions`;
+
+    const body = document.getElementById('tx-modal-body');
+    body.innerHTML = list.length ? list.map(t => `
+        <div class="py-2.5 flex items-start justify-between gap-3">
+            <div class="min-w-0 space-y-0.5">
+                <p class="text-xs font-semibold text-slate-800">${t.particulars || t.subcategory || t.category || 'Transaction'}</p>
+                <p class="text-[10px] font-mono text-slate-400">${t.date} • ${t.account} ${t.subcategory ? '• ' + t.subcategory : ''}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold ${t.type === 'Credit' ? 'text-emerald-700' : 'text-rose-700'}">
+                    ${t.type === 'Credit' ? '+' : '-'}${fmtINR(t.amount)}
+                </span>
+                ${isAdmin ? `<button type="button" onclick="deleteTx('${t.id}', '${contextType}', '${encodedName}')" class="text-slate-400 hover:text-rose-600 cursor-pointer" title="Delete"><span class="material-symbols-outlined text-[15px]">delete</span></button>` : ''}
+            </div>
+        </div>
+    `).join('') : '<p class="py-6 text-center text-xs text-slate-400">No transactions found.</p>';
+
+    const modal = document.getElementById('tx-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function closeTxModal() {
+    const modal = document.getElementById('tx-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+function deleteTx(id, contextType, encodedName) {
+    if (!confirm('Delete this transaction?')) return;
+    db.transactions = db.transactions.filter(t => t.id !== id);
+    saveLocal();
+    openTxModal(contextType, encodedName);
+}
+
+function openAddModal() {
+    document.getElementById('f-date').value = new Date().toISOString().slice(0, 10);
+    const sel = document.getElementById('f-account');
+    const names = Array.from(new Set(db.accounts.map(a => a.name))).sort();
+    sel.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('') + `<option value="__NEW__">+ Add New Account...</option>`;
+    toggleNewAccount(sel.value);
+    const modal = document.getElementById('add-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+}
+
+function closeAddModal() {
+    const modal = document.getElementById('add-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+}
+
+function toggleNewAccount(val) {
+    const wrap = document.getElementById('new-acc-wrap');
+    if (val === '__NEW__') wrap.classList.remove('hidden');
+    else wrap.classList.add('hidden');
+}
+
+function saveTransaction(e) {
+    e.preventDefault();
+    let accName = document.getElementById('f-account').value;
+    if (accName === '__NEW__') {
+        accName = document.getElementById('f-new-acc').value.trim();
+        const accType = document.getElementById('f-new-cat').value;
+        if (!accName) return alert('Enter new account name');
+        if (!db.accounts.find(a => a.name === accName)) {
+            db.accounts.push({ name: accName, category: accType });
+        }
+    }
+    const tx = {
+        id: 't_' + Date.now(),
+        date: document.getElementById('f-date').value,
+        type: document.getElementById('f-type').value,
+        amount: parseFloat(document.getElementById('f-amount').value),
+        account: accName,
+        category: document.getElementById('f-category').value,
+        subcategory: document.getElementById('f-sub').value.trim(),
+        sub_subcategory: document.getElementById('f-subsub').value.trim(),
+        particulars: document.getElementById('f-note').value.trim()
+    };
+    db.transactions.push(tx);
+    saveLocal();
+    document.getElementById('add-form').reset();
+    closeAddModal();
+}
+
+function exportJSON() {
+    const blob = new Blob([JSON.stringify(db)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'finances.json';
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+async function copyJSON() {
+    await navigator.clipboard.writeText(JSON.stringify(db));
+    const btn = document.getElementById('copy-json-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy JSON'; }, 2000);
+}
+
+function resetToRepo() {
+    if (!confirm('Discard local browser edits and reload GitHub data?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    loadData();
+}
+
+updateAdminUI();
+loadData();
+</script>
+</body>
+</html>
