@@ -60,7 +60,7 @@
 
 <!-- Project Header Card -->
 <section class="bg-white border border-slate-200/80 rounded-lg p-4 sm:p-5 space-y-2">
-<div class="flex items-center justify-between gap-2">
+<div class="flex flex-wrap items-center justify-between gap-1.5">
 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9px] font-mono font-semibold uppercase tracking-wider">
 INDIA • KERALA • POLITICAL PARTIES • GOVERNANCE
 </span>
@@ -77,7 +77,7 @@ Structured 6-part research and accountability outline. Chapters will be research
 </section>
 
 <!-- Interactive Tabs -->
-<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="part-tabs">
+<div class="sticky top-12 z-20 bg-[#f8fafc]/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5 sm:-mx-6 sm:px-6 border-b border-slate-200/60 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="part-tabs">
 <button type="button" data-part="all" onclick="selectTab('all')" class="tab-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-slate-900 text-white shrink-0 cursor-pointer">All Parts</button>
 <button type="button" data-part="part1" onclick="selectTab('part1')" class="tab-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 shrink-0 cursor-pointer">Part 1: India</button>
 <button type="button" data-part="part2" onclick="selectTab('part2')" class="tab-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 shrink-0 cursor-pointer">Part 2: BJP &amp; NDA</button>
@@ -98,15 +98,15 @@ Structured 6-part research and accountability outline. Chapters will be research
 <span class="font-mono text-[10px] text-slate-400 shrink-0">9 Topics</span>
 </div>
 <div class="divide-y divide-slate-100 text-[12px]">
-<div class="py-2 first:pt-0 flex justify-between gap-3"><span class="font-semibold text-slate-800">Constitution</span><span class="text-slate-500 text-right">Fundamental rights, duties, secularism, federalism</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Democracy</span><span class="text-slate-500 text-right">Elections, representation, accountability</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Parliament</span><span class="text-slate-500 text-right">Lok Sabha, Rajya Sabha, legislation</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Judiciary</span><span class="text-slate-500 text-right">Supreme Court, High Courts, independence</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Election Commission</span><span class="text-slate-500 text-right">Elections, SIR, voter lists</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Media</span><span class="text-slate-500 text-right">Press freedom, propaganda, misinformation</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Economy</span><span class="text-slate-500 text-right">GDP, inflation, taxation, unemployment</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Society</span><span class="text-slate-500 text-right">Religion, caste, language, regional identity</span></div>
-<div class="py-2 last:pb-0 flex justify-between gap-3"><span class="font-semibold text-slate-800">Federalism</span><span class="text-slate-500 text-right">Centre vs State powers and finances</span></div>
+<div class="py-2.5 first:pt-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Constitution</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Fundamental rights, duties, secularism, federalism</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Democracy</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Elections, representation, accountability</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Parliament</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Lok Sabha, Rajya Sabha, legislation</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Judiciary</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Supreme Court, High Courts, independence</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Election Commission</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Elections, SIR, voter lists</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Media</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Press freedom, propaganda, misinformation</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Economy</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">GDP, inflation, taxation, unemployment</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Society</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Religion, caste, language, regional identity</span></div>
+<div class="py-2.5 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Federalism</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Centre vs State powers and finances</span></div>
 </div>
 </section>
 
@@ -164,14 +164,14 @@ Structured 6-part research and accountability outline. Chapters will be research
 <span class="font-mono text-[10px] text-slate-400 shrink-0">8 Entities</span>
 </div>
 <div class="divide-y divide-slate-100 text-[12px]">
-<div class="py-2 first:pt-0 flex justify-between gap-3"><span class="font-semibold text-slate-800">Indian National Congress</span><span class="text-slate-500 text-right">History, governance, corruption claims, leadership</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">INDIA Alliance</span><span class="text-slate-500 text-right">Coalition politics, coordination, contradictions</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Aam Aadmi Party</span><span class="text-slate-500 text-right">Delhi governance, education, health, cases</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Samajwadi Party</span><span class="text-slate-500 text-right">UP politics, governance and social justice</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Trinamool Congress</span><span class="text-slate-500 text-right">West Bengal governance &amp; violence allegations</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">DMK</span><span class="text-slate-500 text-right">Tamil Nadu governance, language &amp; federalism</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">CPI(M)</span><span class="text-slate-500 text-right">Left politics, governance &amp; consistency</span></div>
-<div class="py-2 last:pb-0 flex justify-between gap-3"><span class="font-semibold text-slate-800">Regional Parties</span><span class="text-slate-500 text-right">Family politics, alliances, regional interests</span></div>
+<div class="py-2.5 first:pt-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Indian National Congress</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">History, governance, corruption claims, leadership</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">INDIA Alliance</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Coalition politics, coordination, contradictions</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Aam Aadmi Party</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Delhi governance, education, health, cases</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Samajwadi Party</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">UP politics, governance and social justice</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Trinamool Congress</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">West Bengal governance &amp; violence allegations</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">DMK</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Tamil Nadu governance, language &amp; federalism</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">CPI(M)</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Left politics, governance &amp; consistency</span></div>
+<div class="py-2.5 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Regional Parties</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Family politics, alliances, regional interests</span></div>
 </div>
 </section>
 
@@ -271,14 +271,14 @@ Structured 6-part research and accountability outline. Chapters will be research
 <span class="font-mono text-[10px] text-slate-400 shrink-0">8 Styles</span>
 </div>
 <div class="divide-y divide-slate-100 text-[12px]">
-<div class="py-2 first:pt-0 flex justify-between gap-3"><span class="font-semibold text-slate-800">BJP Roast</span><span class="text-slate-500 text-right">Promises vs performance</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Congress Roast</span><span class="text-slate-500 text-right">Historical legacy vs present accountability</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Communist Roast</span><span class="text-slate-500 text-right">Ideology vs governance</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Kerala Political Roast</span><span class="text-slate-500 text-right">UDF, LDF and BJP</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Election Roast</span><span class="text-slate-500 text-right">Manifestos and campaign theatrics</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Political Hypocrisy Roast</span><span class="text-slate-500 text-right">Double standards across parties</span></div>
-<div class="py-2 flex justify-between gap-3"><span class="font-semibold text-slate-800">Youth Roast</span><span class="text-slate-500 text-right">NEET, unemployment, education, opportunities</span></div>
-<div class="py-2 last:pb-0 flex justify-between gap-3"><span class="font-semibold text-slate-800">Full Indian Political Roast</span><span class="text-slate-500 text-right">No party gets immunity</span></div>
+<div class="py-2.5 first:pt-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">BJP Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Promises vs performance</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Congress Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Historical legacy vs present accountability</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Communist Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Ideology vs governance</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Kerala Political Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">UDF, LDF and BJP</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Election Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Manifestos and campaign theatrics</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Political Hypocrisy Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">Double standards across parties</span></div>
+<div class="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Youth Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">NEET, unemployment, education, opportunities</span></div>
+<div class="py-2.5 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"><span class="font-semibold text-slate-800">Full Indian Political Roast</span><span class="text-[11px] sm:text-[12px] text-slate-500 sm:text-right">No party gets immunity</span></div>
 </div>
 </section>
 
@@ -311,6 +311,8 @@ function selectTab(part) {
             ? 'tab-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-slate-900 text-white shrink-0 cursor-pointer'
             : 'tab-btn px-2.5 py-1.5 rounded-md text-[11px] font-semibold bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 shrink-0 cursor-pointer';
     });
+    const activeBtn = document.querySelector(`.tab-btn[data-part="${part}"]`);
+    if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     document.querySelectorAll('.part-section').forEach(sec => {
         if (part === 'all' || sec.dataset.part === part) {
             sec.classList.remove('hidden');
