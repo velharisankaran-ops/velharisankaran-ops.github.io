@@ -140,16 +140,9 @@ const posts = [
         title: 'Political Roast & Accountability Project',
         category: 'World & Politics',
         date: '24 Dec 2026',
-        summary: 'INDIA • KERALA • POLITICAL PARTIES • GOVERNANCE — 6-part series covering India\'s political system, BJP & NDA, Congress & opposition, Kerala politics, public issues, and political satire.',
-        paragraphs: [
-            '<strong>INDIA • KERALA • POLITICAL PARTIES • GOVERNANCE</strong>',
-            '<strong>Part 1</strong> — India and its political system',
-            '<strong>Part 2</strong> — BJP and NDA',
-            '<strong>Part 3</strong> — Congress, INDIA alliance and other opposition parties',
-            '<strong>Part 4</strong> — Kerala politics',
-            '<strong>Part 5</strong> — Public issues, controversies and protests',
-            '<strong>Part 6</strong> — Political satire and roast material'
-        ]
+        url: 'political-project.html',
+        summary: 'INDIA • KERALA • POLITICAL PARTIES • GOVERNANCE — 6-part master outline covering India\'s political system, BJP & NDA, Congress & opposition, Kerala politics, public issues, and satire.',
+        paragraphs: []
     }
 ];
 
@@ -191,7 +184,7 @@ function renderPosts() {
     }
 
     container.innerHTML = filtered.map(p => `
-        <article onclick="openReader('${p.id}')" class="bg-white border border-slate-200/80 rounded-lg p-3.5 sm:p-4 space-y-1.5 hover:border-slate-300 hover:shadow-soft transition-all cursor-pointer">
+        <article onclick="${p.url ? `window.location.href='${p.url}'` : `openReader('${p.id}')`}" class="bg-white border border-slate-200/80 rounded-lg p-3.5 sm:p-4 space-y-1.5 hover:border-slate-300 hover:shadow-soft transition-all cursor-pointer">
             <div class="flex items-center justify-between gap-2">
                 <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[9.5px] font-mono font-semibold">${p.category}</span>
                 <span class="font-mono text-[10px] text-slate-400">${p.date}</span>
