@@ -205,44 +205,49 @@
     line-height: 1.45;
   }
 
-  /* Day 1 Chronic Disease Highlight */
-  .chronic-box {
-    border: 1.2px solid #93c5fd;
-    border-left: 5px solid #005DAA;
-    background: #f0f7ff;
-    padding: 9px 13px;
+  /* Day 1 Chronic Disease Clean Strip (real print brochure style) */
+  .chronic-strip {
+    display: grid;
+    grid-template-columns: 165px 1fr;
+    border: 1.5px solid #005DAA;
+    background: #ffffff;
     margin-bottom: 11px;
   }
-  .chronic-top {
+  .chronic-badge {
+    background: #005DAA;
+    color: #ffffff;
+    padding: 9px 12px;
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
-    margin-bottom: 6px;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 4px solid #FFE100;
   }
-  .chronic-top strong {
-    font-size: 9.4pt;
-    color: #003E75;
+  .chronic-badge strong {
+    font-size: 9pt;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #FFE100;
+    line-height: 1.2;
   }
-  .chronic-top span {
-    font-size: 7.5pt;
-    color: #475569;
-    font-style: italic;
+  .chronic-badge span {
+    font-size: 7.4pt;
+    color: #e0effa;
+    margin-top: 2px;
   }
-  .chronic-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
+  .chronic-cols {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    text-align: center;
   }
-  .ch-pill {
-    font-size: 8.1pt;
+  .chronic-item {
+    padding: 9px 4px;
+    border-right: 1px solid #cbd5e1;
+    font-size: 8.6pt;
     font-weight: 700;
-    padding: 3.5px 10px;
-    background: #ffffff;
-    border: 1px solid #005DAA;
     color: #003E75;
-    border-radius: 14px;
   }
+  .chronic-item:last-child { border-right: none; }
 
   /* Coverage & Room Options */
   .options-grid {
@@ -460,17 +465,17 @@
       </div>
 
       <!-- DAY 1 CHRONIC DISEASE COVER -->
-      <div class="chronic-box">
-        <div class="chronic-top">
-          <strong>Day 1 Chronic Disease Cover Available</strong>
-          <span>On eligible plans / optional rider, subject to underwriting &amp; policy terms</span>
+      <div class="chronic-strip">
+        <div class="chronic-badge">
+          <strong>Day 1 Cover*</strong>
+          <span>Chronic Conditions</span>
         </div>
-        <div class="chronic-pills">
-          <span class="ch-pill">&#10003; Diabetes</span>
-          <span class="ch-pill">&#10003; Blood Pressure (Hypertension)</span>
-          <span class="ch-pill">&#10003; Cholesterol</span>
-          <span class="ch-pill">&#10003; Asthma</span>
-          <span class="ch-pill">&#10003; Thyroid</span>
+        <div class="chronic-cols">
+          <div class="chronic-item">Diabetes</div>
+          <div class="chronic-item">Blood Pressure</div>
+          <div class="chronic-item">Cholesterol</div>
+          <div class="chronic-item">Asthma</div>
+          <div class="chronic-item">Thyroid</div>
         </div>
       </div>
 
