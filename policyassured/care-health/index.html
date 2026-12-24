@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Care Health Insurance - Family &amp; Individual Health Plans</title>
+<title>Care Health Insurance - Family, Individual &amp; Senior Citizen Health Plans</title>
 <style>
   @page {
     size: A4 portrait;
@@ -16,8 +16,8 @@
   }
   body {
     font-family: "Segoe UI", Calibri, Arial, sans-serif;
-    font-size: 9.5pt;
-    line-height: 1.48;
+    font-size: 9pt;
+    line-height: 1.42;
     color: #0f172a;
     background: #eef2f6;
     margin: 0;
@@ -42,39 +42,39 @@
   .hero {
     background: linear-gradient(135deg, #004A8F 0%, #0066B2 100%);
     color: #ffffff;
-    padding: 16mm 18mm 14mm 18mm;
-    border-bottom: 6px solid #FFE100;
+    padding: 12mm 16mm 10mm 16mm;
+    border-bottom: 5px solid #FFE100;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
   }
   .hero-kicker {
-    font-size: 8.5pt;
+    font-size: 8pt;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
     color: #FFE100;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .hero h1 {
-    font-size: 25pt;
+    font-size: 22pt;
     font-weight: 800;
-    margin: 0 0 8px 0;
+    margin: 0 0 6px 0;
     line-height: 1.12;
   }
   .hero p {
-    font-size: 10.5pt;
+    font-size: 9.6pt;
     color: #e0effa;
     margin: 0;
-    max-width: 122mm;
+    max-width: 128mm;
   }
   .care-logo-wrap {
     background: #ffffff;
     border-radius: 50%;
-    padding: 8px;
-    width: 94px;
-    height: 94px;
+    padding: 7px;
+    width: 84px;
+    height: 84px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -88,8 +88,39 @@
     border-radius: 50%;
   }
 
+  /* Why Choose Trust Stats Strip */
+  .stats-bar {
+    background: #f4f8fc;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding: 9px 16mm;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    text-align: center;
+  }
+  .stat-item {
+    border-right: 1px solid #cbd5e1;
+    padding-right: 8px;
+  }
+  .stat-item:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+  .stat-val {
+    font-size: 16pt;
+    font-weight: 800;
+    color: #005DAA;
+    line-height: 1.1;
+  }
+  .stat-lbl {
+    font-size: 7.7pt;
+    color: #334155;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
   .content {
-    padding: 12mm 18mm 10mm 18mm;
+    padding: 8mm 16mm 8mm 16mm;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -97,36 +128,40 @@
   }
 
   .sec-label {
-    font-size: 8pt;
+    font-size: 7.8pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 1.3px;
+    letter-spacing: 1.2px;
     color: #005DAA;
-    margin: 0 0 8px 0;
+    margin: 0 0 6px 0;
   }
 
-  /* Plan Types: Family & Individual */
+  /* 3 Plan Cards: Family, Individual, Senior Citizen */
   .plans-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 11px;
   }
   .plan-card {
-    border: 1.5px solid #cbd5e1;
-    border-top: 4px solid #005DAA;
-    padding: 14px 16px;
+    border: 1.2px solid #cbd5e1;
+    border-top: 3.5px solid #005DAA;
+    padding: 10px 11px;
     background: #f8fbff;
+  }
+  .plan-card.senior {
+    border-top-color: #eab308;
+    background: #fffdf2;
   }
   .plan-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin-bottom: 6px;
   }
   .plan-icon {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: #005DAA;
     color: #FFE100;
@@ -135,51 +170,107 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .plan-card h2 {
-    margin: 0;
-    font-size: 12.5pt;
+  .plan-card.senior .plan-icon {
+    background: #FFE100;
     color: #003E75;
   }
+  .plan-card h2 {
+    margin: 0;
+    font-size: 10.2pt;
+    color: #003E75;
+    line-height: 1.15;
+  }
+  .plan-tag {
+    display: inline-block;
+    font-size: 6.9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    background: #FEF08A;
+    color: #003E75;
+    border-radius: 2px;
+    margin-top: 2px;
+  }
   .plan-card p {
-    margin: 0 0 8px 0;
-    font-size: 9.1pt;
+    margin: 0 0 6px 0;
+    font-size: 8.1pt;
     color: #334155;
+    line-height: 1.38;
   }
   .plan-card ul {
     margin: 0;
-    padding-left: 16px;
-    font-size: 8.7pt;
+    padding-left: 14px;
+    font-size: 7.9pt;
     color: #1e293b;
-    line-height: 1.55;
+    line-height: 1.45;
+  }
+
+  /* Day 1 Chronic Disease Highlight */
+  .chronic-box {
+    border: 1.2px solid #93c5fd;
+    border-left: 5px solid #005DAA;
+    background: #f0f7ff;
+    padding: 9px 13px;
+    margin-bottom: 11px;
+  }
+  .chronic-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .chronic-top strong {
+    font-size: 9.4pt;
+    color: #003E75;
+  }
+  .chronic-top span {
+    font-size: 7.5pt;
+    color: #475569;
+    font-style: italic;
+  }
+  .chronic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .ch-pill {
+    font-size: 8.1pt;
+    font-weight: 700;
+    padding: 3.5px 10px;
+    background: #ffffff;
+    border: 1px solid #005DAA;
+    color: #003E75;
+    border-radius: 14px;
   }
 
   /* Coverage & Room Options */
   .options-grid {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 14px;
-    margin-bottom: 16px;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 11px;
+    margin-bottom: 11px;
   }
   .opt-box {
     border: 1px solid #cbd5e1;
     background: #ffffff;
-    padding: 13px 15px;
+    padding: 10px 12px;
   }
   .opt-box h3 {
-    margin: 0 0 9px 0;
-    font-size: 9.5pt;
+    margin: 0 0 7px 0;
+    font-size: 8.6pt;
     color: #003E75;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.45px;
   }
   .pill-row {
     display: flex;
-    gap: 8px;
+    gap: 7px;
   }
   .cov-pill {
     flex: 1;
     text-align: center;
-    padding: 10px 6px;
+    padding: 8px 5px;
     border: 1.5px solid #005DAA;
     background: #f0f7ff;
     color: #003E75;
@@ -191,23 +282,23 @@
   }
   .cov-pill strong {
     display: block;
-    font-size: 12.5pt;
+    font-size: 11.4pt;
     line-height: 1.15;
   }
   .cov-pill span {
-    font-size: 7.4pt;
+    font-size: 7pt;
     opacity: 0.9;
   }
   .room-pill {
     flex: 1;
     text-align: center;
-    padding: 10px 8px;
+    padding: 8px 6px;
     border: 1.5px solid #005DAA;
     background: #f0f7ff;
     color: #003E75;
     border-radius: 3px;
     font-weight: 700;
-    font-size: 8.8pt;
+    font-size: 8.3pt;
     line-height: 1.25;
   }
   .room-pill.featured {
@@ -220,62 +311,62 @@
   .benefits-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 11px;
   }
   .ben-item {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     border-bottom: 3px solid #FFE100;
-    padding: 10px 9px;
+    padding: 8px 7px;
     text-align: center;
-    font-size: 8.2pt;
+    font-size: 7.7pt;
     color: #1e293b;
   }
   .ben-item strong {
     display: block;
     color: #003E75;
-    font-size: 8.7pt;
-    margin-bottom: 3px;
+    font-size: 8.2pt;
+    margin-bottom: 2px;
   }
 
   /* CTA Banner */
   .cta-bar {
     background: #003E75;
     color: #ffffff;
-    padding: 13px 18px;
+    padding: 11px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-left: 6px solid #FFE100;
-    margin-bottom: 10px;
+    margin-bottom: 7px;
   }
   .cta-bar h3 {
     margin: 0 0 2px 0;
-    font-size: 12pt;
+    font-size: 11.2pt;
     color: #FFE100;
   }
   .cta-bar p {
     margin: 0;
-    font-size: 8.8pt;
+    font-size: 8.4pt;
     color: #e2e8f0;
   }
   .cta-contact {
     text-align: right;
-    font-size: 9pt;
-    line-height: 1.45;
+    font-size: 8.5pt;
+    line-height: 1.4;
   }
   .cta-contact strong {
     color: #FFE100;
-    font-size: 10.5pt;
+    font-size: 10pt;
   }
 
   .disclaimer {
-    font-size: 7.4pt;
+    font-size: 7pt;
     color: #64748b;
-    line-height: 1.4;
+    line-height: 1.35;
     border-top: 1px solid #cbd5e1;
-    padding-top: 7px;
+    padding-top: 5px;
   }
 </style>
 </head>
@@ -287,10 +378,26 @@
     <div>
       <div class="hero-kicker">Care Health Insurance &middot; Health Protection</div>
       <h1>Protect What Matters.<br>For a Healthier Tomorrow.</h1>
-      <p>Comprehensive health insurance options for individuals and families across Kerala &mdash; with flexible sum insured and room category choices.</p>
+      <p>Comprehensive health insurance options for families, individuals, and senior citizens across Kerala &mdash; with Day 1 chronic cover options on eligible plans.</p>
     </div>
     <div class="care-logo-wrap">
       <img src="../assets/care-health-logo.png" alt="Care Health Insurance">
+    </div>
+  </div>
+
+  <!-- WHY CHOOSE CARE HEALTH STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-val">96.6%</div>
+      <div class="stat-lbl">Claim Settlement Ratio*</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">22,100+</div>
+      <div class="stat-lbl">Cashless Healthcare Providers*</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">15 Crore+</div>
+      <div class="stat-lbl">Lives Covered Since Inception*</div>
     </div>
   </div>
 
@@ -302,31 +409,68 @@
         <div class="plan-card">
           <div class="plan-head">
             <div class="plan-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
-            <h2>Family Health Plan</h2>
+            <div>
+              <h2>Family Health</h2>
+            </div>
           </div>
-          <p>One shared policy protecting self, spouse, and children under a single annual premium.</p>
+          <p>One shared policy protecting self, spouse, and children under one annual premium.</p>
           <ul>
-            <li>Shared floater sum insured for the whole family</li>
-            <li>Covers hospitalisation &amp; day-care treatments</li>
-            <li>Convenient single renewal date &amp; cashless access</li>
+            <li>Shared floater sum insured</li>
+            <li>Hospitalisation &amp; day-care cover</li>
+            <li>Single renewal &amp; cashless access</li>
           </ul>
         </div>
 
         <div class="plan-card">
           <div class="plan-head">
             <div class="plan-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
             </div>
-            <h2>Individual Health Plan</h2>
+            <div>
+              <h2>Individual Health</h2>
+            </div>
           </div>
-          <p>Dedicated personal medical coverage tailored to your age, lifestyle, and hospital preferences.</p>
+          <p>Dedicated personal health coverage tailored to your age and hospital preferences.</p>
           <ul>
-            <li>100% dedicated sum insured for one insured member</li>
-            <li>Covers in-patient hospitalisation &amp; pre/post care</li>
-            <li>Ideal for young professionals &amp; independent adults</li>
+            <li>100% dedicated sum insured</li>
+            <li>In-patient &amp; pre/post care</li>
+            <li>Ideal for working professionals</li>
           </ul>
+        </div>
+
+        <div class="plan-card senior">
+          <div class="plan-head">
+            <div class="plan-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <h2>Senior Citizen</h2>
+              <span class="plan-tag">Low-Cost Options</span>
+            </div>
+          </div>
+          <p>Budget-friendly health plans designed for parents &amp; seniors (subject to eligibility).</p>
+          <ul>
+            <li>Affordable premium options</li>
+            <li>Age-tailored hospital cover</li>
+            <li>Cashless care across network</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 1 CHRONIC DISEASE COVER -->
+      <div class="chronic-box">
+        <div class="chronic-top">
+          <strong>Day 1 Chronic Disease Cover Available</strong>
+          <span>On eligible plans / optional rider, subject to underwriting &amp; policy terms</span>
+        </div>
+        <div class="chronic-pills">
+          <span class="ch-pill">&#10003; Diabetes</span>
+          <span class="ch-pill">&#10003; Blood Pressure (Hypertension)</span>
+          <span class="ch-pill">&#10003; Cholesterol</span>
+          <span class="ch-pill">&#10003; Asthma</span>
+          <span class="ch-pill">&#10003; Thyroid</span>
         </div>
       </div>
 
@@ -367,7 +511,7 @@
         </div>
         <div class="ben-item">
           <strong>Cashless Network</strong>
-          Access to cashless hospitals across Kerala &amp; India
+          Access to 22,100+ cashless providers across India
         </div>
         <div class="ben-item">
           <strong>Day-Care Procedures</strong>
@@ -385,7 +529,7 @@
       <div class="cta-bar">
         <div>
           <h3>Get a Personalized Health Insurance Quote</h3>
-          <p>Share your family size, age, and district for a clear plan comparison.</p>
+          <p>Share your age, family size, and district for a clear plan &amp; premium comparison.</p>
         </div>
         <div class="cta-contact">
           <strong>Call / WhatsApp</strong><br>
@@ -395,7 +539,7 @@
 
       <!-- DISCLAIMER -->
       <div class="disclaimer">
-        <strong>Important Information:</strong> *All product features, unlimited sum insured availability, room category eligibility, waiting periods, exclusions, and premium quotations are strictly subject to Care Health Insurance Ltd.’s official product brochure, underwriting guidelines, and policy wording. Insurance is the subject matter of solicitation.
+        <strong>Important Information:</strong> *96.6% Claim Settlement Ratio, 22,100+ Cashless Healthcare Providers, and 15 Crore+ Lives Covered are as per Care Health Insurance’s published figures. Day 1 chronic disease cover, low-cost senior citizen options, unlimited sum insured, and room categories are strictly subject to specific plan eligibility, medical underwriting, waiting periods, exclusions, and official policy wording of Care Health Insurance Ltd.
       </div>
     </div>
   </div>
