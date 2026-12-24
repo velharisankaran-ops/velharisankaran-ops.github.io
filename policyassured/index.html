@@ -78,74 +78,76 @@
     letter-spacing: 0.3px;
   }
   .cover-body {
-    padding: 18mm 20mm 16mm 20mm;
+    padding: 24mm 20mm 18mm 20mm;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
   .cover-positioning {
-    border-left: 4px solid #1D5B8A;
-    padding: 4px 0 4px 16px;
-    font-size: 12pt;
-    line-height: 1.6;
+    border-left: 3.5px solid #C9971C;
+    padding: 6px 0 6px 20px;
+    font-size: 13.5pt;
+    line-height: 1.65;
     color: #1e293b;
-    margin-bottom: 18px;
+    font-weight: 400;
+    margin-bottom: 24px;
   }
   .cover-positioning .lbl {
     font-size: 7.8pt;
     font-weight: 700;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
     color: #1D5B8A;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
-  .cover-founder {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    background: #f4f7fb;
-    border: 1px solid #cbd5e1;
-    padding: 14px 18px;
-    margin-bottom: 18px;
-  }
-  .cover-founder img {
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center 22%;
-    border: 2.5px solid #0F2D52;
-  }
-  .cover-founder h3 {
-    margin: 0;
-    font-size: 14pt;
-    color: #0F2D52;
-  }
-  .cover-founder p {
-    margin: 2px 0 0 0;
-    font-size: 9.5pt;
+  .cover-byline {
+    font-size: 10pt;
     color: #475569;
+    margin: 0 0 0 24px;
+  }
+  .cover-byline strong {
+    color: #0F2D52;
+    font-weight: 700;
+  }
+  .toc-box {
+    margin-top: 20px;
   }
   .toc-box h4 {
     font-size: 8pt;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
-    color: #0F2D52;
-    margin: 0 0 8px 0;
+    color: #64748b;
+    margin: 0 0 12px 0;
     border-bottom: 1.5px solid #0F2D52;
-    padding-bottom: 4px;
+    padding-bottom: 6px;
   }
   .toc-item {
     display: flex;
     justify-content: space-between;
-    padding: 6px 2px;
+    align-items: center;
+    padding: 10px 2px;
     border-bottom: 1px solid #e2e8f0;
-    font-size: 9.6pt;
+    font-size: 10.6pt;
     color: #1e293b;
   }
-  .toc-item strong { color: #0F2D52; }
-  .toc-pg { color: #64748b; font-weight: 600; }
+  .toc-num {
+    color: #C9971C;
+    font-weight: 700;
+    font-size: 9.8pt;
+    margin-right: 12px;
+    letter-spacing: 0.5px;
+  }
+  .toc-name {
+    font-weight: 600;
+    color: #0F2D52;
+  }
+  .toc-pg {
+    color: #64748b;
+    font-size: 9pt;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
   .cover-footer {
     border-top: 1px solid #cbd5e1;
     padding: 10px 20mm;
@@ -432,26 +434,19 @@
   <div class="cover-body">
     <div>
       <div class="cover-positioning">
-        <div class="lbl">Proposed Business Positioning</div>
+        <div class="lbl">Business Positioning</div>
         A customer-focused insurance distribution and assistance brand, initially focusing on health insurance products through verified authorised arrangements.
       </div>
+      <p class="cover-byline">Founded by <strong>Vyshag</strong> &nbsp;&middot;&nbsp; Kerala, India</p>
+    </div>
 
-      <div class="cover-founder">
-        <img src="assets/vyshag_profile.jpg" alt="Vyshag - Founder, Policyassured">
-        <div>
-          <h3>Vyshag</h3>
-          <p>Founder, Policyassured &nbsp;&middot;&nbsp; Kerala, India</p>
-        </div>
-      </div>
-
-      <div class="toc-box">
-        <h4>Establishment Stages</h4>
-        <div class="toc-item"><span><strong>01.</strong> Founder Profile</span><span class="toc-pg">Page 2</span></div>
-        <div class="toc-item"><span><strong>02.</strong> Business Profile</span><span class="toc-pg">Page 3</span></div>
-        <div class="toc-item"><span><strong>03.</strong> Product Catalogue</span><span class="toc-pg">Page 4</span></div>
-        <div class="toc-item"><span><strong>04.</strong> Business Operations</span><span class="toc-pg">Page 5</span></div>
-        <div class="toc-item"><span><strong>05.</strong> Marketing Foundation</span><span class="toc-pg">Page 6</span></div>
-      </div>
+    <div class="toc-box">
+      <h4>Contents</h4>
+      <div class="toc-item"><span><span class="toc-num">01</span><span class="toc-name">Founder Profile</span></span><span class="toc-pg">02</span></div>
+      <div class="toc-item"><span><span class="toc-num">02</span><span class="toc-name">Business Profile</span></span><span class="toc-pg">03</span></div>
+      <div class="toc-item"><span><span class="toc-num">03</span><span class="toc-name">Product Catalogue</span></span><span class="toc-pg">04</span></div>
+      <div class="toc-item"><span><span class="toc-num">04</span><span class="toc-name">Business Operations</span></span><span class="toc-pg">05</span></div>
+      <div class="toc-item"><span><span class="toc-num">05</span><span class="toc-name">Marketing Foundation</span></span><span class="toc-pg">06</span></div>
     </div>
   </div>
 
