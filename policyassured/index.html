@@ -266,31 +266,43 @@
     color: #334155;
   }
 
-  /* Page 3: Operating Zones */
-  .zones-grid {
+  /* Unboxed editorial rows (clean hairline dividers, zero AI card boxes) */
+  .ed-list {
+    margin-top: 6px;
+    border-top: 1.5px solid #0F2D52;
+  }
+  .ed-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 8px;
+    grid-template-columns: 185px 1fr;
+    gap: 20px;
+    padding: 15px 2px;
+    border-bottom: 1px solid #e2e8f0;
+    align-items: start;
   }
-  .zone-box {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    padding: 9px 12px;
-    font-size: 8.8pt;
-  }
-  .zone-box.priority {
-    border-top: 3px solid #C9971C;
-    background: #fffdf5;
-    grid-column: span 2;
-  }
-  .zone-box strong {
-    display: block;
-    color: #0F2D52;
-    margin-bottom: 2px;
+  .ed-label {
     font-size: 8.6pt;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.6px;
+    color: #0F2D52;
+    padding-top: 1px;
+  }
+  .ed-content {
+    font-size: 9.6pt;
+    color: #1e293b;
+    line-height: 1.55;
+    min-height: 22px;
+  }
+  .ed-content.blank {
+    min-height: 36px;
+  }
+  .ed-zone-line {
+    margin-bottom: 5px;
+    font-size: 9.2pt;
+    color: #334155;
+  }
+  .ed-zone-line strong {
+    color: #0F2D52;
   }
 
   /* Page 4: Partner Strip */
@@ -494,58 +506,45 @@
   <div class="sec-title-wrap">
     <div class="sec-num">Stage 02</div>
     <h2 class="sec-title">Business Profile</h2>
-    <p class="sec-lead">Identity, structure, regulatory readiness, partnerships, and service footprint.</p>
+    <p class="sec-lead">Proposed identity, structure, regulatory readiness, and operating footprint.</p>
   </div>
 
-  <div class="card">
-    <div class="card-title">Policyassured Brand Identity</div>
-    <p><strong>POLICYASSURED</strong> is positioned as a clear, approachable, customer-first insurance distribution and assistance brand helping individuals and families make informed health coverage decisions.</p>
-  </div>
+  <div class="ed-list">
+    <div class="ed-row">
+      <div class="ed-label">Brand Identity</div>
+      <div class="ed-content"><strong>POLICYASSURED</strong> &mdash; A customer-focused insurance distribution and assistance brand.</div>
+    </div>
 
-  <div class="card">
-    <div class="card-title">Legal Business Structure</div>
-    <p class="placeholder">[Specify final entity type: Proprietorship / Partnership / LLP / Private Limited Company.]</p>
-  </div>
+    <div class="ed-row">
+      <div class="ed-label">Legal Business Structure</div>
+      <div class="ed-content blank"></div>
+    </div>
 
-  <div class="card">
-    <div class="card-title">Registration &amp; Regulatory Status</div>
-    <p class="placeholder">[Record Udyam Registration, GST status (if applicable), and verified IRDAI / POSP / intermediary authorisation details prior to launch.]</p>
-  </div>
+    <div class="ed-row">
+      <div class="ed-label">Registration &amp; Regulatory Status</div>
+      <div class="ed-content blank"></div>
+    </div>
 
-  <div class="card">
-    <div class="card-title">Insurance Company Relationships</div>
-    <p>Initial focus on <strong>Care Health Insurance</strong> products distributed through verified authorised arrangements. <span class="placeholder">[Add insurer tie-up, broker, or aggregator reference once confirmed.]</span></p>
-  </div>
+    <div class="ed-row">
+      <div class="ed-label">Insurance Company Relationships</div>
+      <div class="ed-content">Initial focus on <strong>Care Health Insurance</strong> through verified authorised arrangements.</div>
+    </div>
 
-  <div class="card">
-    <div class="card-title">Operating Locations (Kerala)</div>
-    <div class="zones-grid">
-      <div class="zone-box priority">
-        <strong>Priority Focus - Central Kerala</strong>
-        Kochi, Ernakulam, Aluva, Kalamassery, Thrippunithura
-      </div>
-      <div class="zone-box">
-        <strong>North Kerala</strong>
-        Kozhikode, Kannur, Malappuram, Wayanad, Kasaragod
-      </div>
-      <div class="zone-box">
-        <strong>South Kerala</strong>
-        Thiruvananthapuram, Kollam, Pathanamthitta
-      </div>
-      <div class="zone-box">
-        <strong>Central-North Kerala</strong>
-        Thrissur, Palakkad
-      </div>
-      <div class="zone-box">
-        <strong>Central-South Kerala</strong>
-        Kottayam, Alappuzha, Idukki
+    <div class="ed-row">
+      <div class="ed-label">Operating Locations</div>
+      <div class="ed-content">
+        <div class="ed-zone-line"><strong>Central Kerala (Priority):</strong> Kochi, Ernakulam, Aluva, Kalamassery, Thrippunithura</div>
+        <div class="ed-zone-line"><strong>North Kerala:</strong> Kozhikode, Kannur, Malappuram, Wayanad, Kasaragod</div>
+        <div class="ed-zone-line"><strong>South Kerala:</strong> Thiruvananthapuram, Kollam, Pathanamthitta</div>
+        <div class="ed-zone-line"><strong>Central-North:</strong> Thrissur, Palakkad</div>
+        <div class="ed-zone-line" style="margin-bottom:0;"><strong>Central-South:</strong> Kottayam, Alappuzha, Idukki</div>
       </div>
     </div>
-  </div>
 
-  <div class="card" style="border-left-color:#C9971C;">
-    <div class="card-title">Official Contact Details</div>
-    <p class="placeholder">[Business Phone / WhatsApp Number &nbsp;&middot;&nbsp; Official Email &nbsp;&middot;&nbsp; Office Address]</p>
+    <div class="ed-row">
+      <div class="ed-label">Contact Details</div>
+      <div class="ed-content blank"></div>
+    </div>
   </div>
 
   <div class="inner-foot">
