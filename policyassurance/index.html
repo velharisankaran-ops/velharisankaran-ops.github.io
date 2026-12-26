@@ -673,6 +673,28 @@
     border-right: 5px solid transparent;
     border-top: 6px solid #0F2D52;
   }
+
+  /* Condensed Business Profile 2-column editorial grid (Page 4) */
+  .bp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 28px;
+    border-top: 1.5px solid #0F2D52;
+    padding-top: 14px;
+    margin-top: 6px;
+  }
+  .bp-field {
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 8px;
+  }
+  .bp-label {
+    font-size: 8.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #0F2D52;
+    margin-bottom: 24px;
+  }
   .im-pilot-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1207,35 +1229,24 @@
     <h2 class="sec-title">Business Profile</h2>
   </div>
 
-  <div class="ed-list">
-    <div class="ed-row">
-      <div class="ed-label">Brand Identity</div>
-      <div class="ed-content blank"></div>
+  <div class="bp-grid">
+    <div class="bp-field">
+      <div class="bp-label">Brand Identity</div>
     </div>
-
-    <div class="ed-row">
-      <div class="ed-label">Legal Business Structure</div>
-      <div class="ed-content blank"></div>
+    <div class="bp-field">
+      <div class="bp-label">Legal Business Structure</div>
     </div>
-
-    <div class="ed-row">
-      <div class="ed-label">Registration &amp; Regulatory Status</div>
-      <div class="ed-content blank"></div>
+    <div class="bp-field">
+      <div class="bp-label">Registration &amp; Regulatory Status</div>
     </div>
-
-    <div class="ed-row">
-      <div class="ed-label">Insurance Company Relationships</div>
-      <div class="ed-content blank"></div>
+    <div class="bp-field">
+      <div class="bp-label">Insurance Company Relationships</div>
     </div>
-
-    <div class="ed-row">
-      <div class="ed-label">Operating Locations</div>
-      <div class="ed-content blank"></div>
+    <div class="bp-field">
+      <div class="bp-label">Operating Locations</div>
     </div>
-
-    <div class="ed-row">
-      <div class="ed-label">Contact Details</div>
-      <div class="ed-content blank"></div>
+    <div class="bp-field">
+      <div class="bp-label">Contact Details</div>
     </div>
   </div>
 
