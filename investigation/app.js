@@ -1,10 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const canvas = document.getElementById('scene-canvas');
 const loaderEl = document.getElementById('loader');
@@ -25,18 +21,6 @@ scene.fog = new THREE.FogExp2(0x08090c, 0.052);
 
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 40);
 camera.position.set(0, 1.65, 2.85);
-
-// Post-processing: RenderPass -> UnrealBloomPass -> OutputPass
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene, camera));
-const bloomPass = new UnrealBloomPass(
-  new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.14, // subtle strength — crisp walls/paper, soft lamp halo only
-  0.35, // tight radius
-  1.15  // high HDR threshold so only emissive bulb & specular glints bloom
-);
-composer.addPass(bloomPass);
-composer.addPass(new OutputPass());
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -288,7 +272,6 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
-  composer.setSize(window.innerWidth, window.innerHeight);
 });
 
 const clock = new THREE.Clock();
@@ -305,6 +288,6 @@ function animate() {
   controls.update();
   controls.target.clamp(ROOM_BOUNDS.tgtMin, ROOM_BOUNDS.tgtMax);
   camera.position.clamp(ROOM_BOUNDS.camMin, ROOM_BOUNDS.camMax);
-  composer.render();
+  renderer.render(scene, camera);
 }
 animate();
