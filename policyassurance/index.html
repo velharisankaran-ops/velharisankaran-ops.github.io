@@ -605,6 +605,74 @@
   .ch-cta-contact { text-align: right; font-size: 8pt; line-height: 1.35; }
   .ch-cta-contact strong { color: #FFE100; font-size: 9.4pt; }
   .ch-disclaimer { font-size: 6.7pt; color: #64748b; line-height: 1.32; border-top: 1px solid #cbd5e1; padding-top: 4px; }
+
+  /* Tweaked Vertical Distribution Flow Chart (Page 6) */
+  .dist-vflow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 26px auto 26px auto;
+    max-width: 148mm;
+  }
+  .dist-vtier {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-left: 4.5px solid #0F2D52;
+    background: #ffffff;
+    padding: 15px 22px;
+    text-align: center;
+  }
+  .dist-vtier.mid {
+    border-left-color: #C9971C;
+    background: #fffdf6;
+  }
+  .dist-vtier-kicker {
+    font-size: 7.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-bottom: 3px;
+  }
+  .dist-vtier strong {
+    display: block;
+    font-size: 12pt;
+    color: #0F2D52;
+    margin-bottom: 3px;
+  }
+  .dist-vtier span {
+    display: block;
+    font-size: 8.8pt;
+    color: #334155;
+    line-height: 1.4;
+  }
+  .dist-vconn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 0;
+  }
+  .dist-vstem {
+    width: 2px;
+    height: 14px;
+    background: #0F2D52;
+  }
+  .dist-vlabel {
+    font-size: 7.8pt;
+    color: #1D5B8A;
+    font-weight: 600;
+    padding: 3px 12px;
+    margin: 3px 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .dist-varrow {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #0F2D52;
+  }
   .im-pilot-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1339,59 +1407,41 @@
     <p class="sec-lead">Distribution-led catalogue structure &mdash; initial focus on Care Health Insurance (subject to verified authorised arrangement).</p>
   </div>
 
-  <div class="dist-flow">
-    <div class="dist-node">
+  <div class="dist-vflow">
+    <div class="dist-vtier">
+      <div class="dist-vtier-kicker">Product Manufacturer &amp; Underwriter</div>
       <strong>Licensed Insurer</strong>
-      <span>Creates plans, underwrites risk &amp; issues policies</span>
+      <span>Creates insurance plans, underwrites risk &amp; issues policies</span>
     </div>
-    <div class="dist-arrow">&rarr;</div>
-    <div class="dist-node mid">
+
+    <div class="dist-vconn">
+      <div class="dist-vstem"></div>
+      <div class="dist-vlabel">Appoints authorised distribution &amp; official policy terms</div>
+      <div class="dist-vstem"></div>
+      <div class="dist-varrow"></div>
+    </div>
+
+    <div class="dist-vtier mid">
+      <div class="dist-vtier-kicker">Distribution &amp; Advisory</div>
       <strong>Policyassurance</strong>
-      <span>Authorised distribution &amp; customer assistance</span>
+      <span>Authorised distribution, customer acquisition &amp; ongoing policy assistance</span>
     </div>
-    <div class="dist-arrow">&rarr;</div>
-    <div class="dist-node">
+
+    <div class="dist-vconn">
+      <div class="dist-vstem"></div>
+      <div class="dist-vlabel">Matches coverage needs &amp; coordinates issuance / claim support</div>
+      <div class="dist-vstem"></div>
+      <div class="dist-varrow"></div>
+    </div>
+
+    <div class="dist-vtier">
+      <div class="dist-vtier-kicker">End Policyholders</div>
       <strong>Customers</strong>
       <span>Individuals, families &amp; businesses</span>
     </div>
   </div>
 
-  <div class="cat-cols">
-    <div>
-      <h4>Initial Health Focus (Phase 1)</h4>
-      <ul>
-        <li>Individual Health Insurance</li>
-        <li>Family Floater Health Insurance</li>
-        <li>Senior Citizen Health Insurance</li>
-        <li>Top-Up / Super Top-Up Plans</li>
-      </ul>
-    </div>
-    <div>
-      <h4>Future Categories (Subject to Authorisation)</h4>
-      <ul>
-        <li>Group Health Insurance</li>
-        <li>Personal Accident Insurance</li>
-        <li>Critical Illness Insurance</li>
-        <li>Travel Insurance</li>
-      </ul>
-    </div>
-  </div>
-
-  <div style="font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:#0F2D52;">Standard Product Record (Per Approved Plan)</div>
-  <div class="prod-spec">
-    <div class="prod-spec-row"><strong>Insurance Company</strong><span>Official insurer name (e.g., Care Health Insurance)</span></div>
-    <div class="prod-spec-row"><strong>Official Product Name</strong><span>Exact approved plan name as per insurer brochure</span></div>
-    <div class="prod-spec-row"><strong>Sum Insured Options</strong><span>Available cover (e.g., ₹5 Lakh / ₹10 Lakh / higher where verified)</span></div>
-    <div class="prod-spec-row"><strong>Entry Age &amp; Eligibility</strong><span>Minimum / maximum age &amp; family composition rules</span></div>
-    <div class="prod-spec-row"><strong>Key Benefits &amp; Conditions</strong><span>Hospitalisation, day-care, room category, waiting periods &amp; co-pay</span></div>
-    <div class="prod-spec-row"><strong>Exclusions &amp; Policy Wording</strong><span>Standard exclusions, official brochure PDF &amp; policy wording link</span></div>
-  </div>
-
-  <p style="margin:12px 0 0 0;font-size:7.9pt;color:#475569;font-style:italic;">
-    All policies are underwritten and issued solely by the respective IRDAI-licensed insurer. Final eligibility, premiums, and terms are governed strictly by official policy wording.
-  </p>
-
-  <div class="insurer-hero" style="margin-top:14px; margin-bottom:10px;">
+  <div class="insurer-hero" style="margin-top:18px; margin-bottom:10px;">
     <div class="insurer-hero-left">
       <img src="assets/care-health-logo.png" alt="Care Health Insurance">
       <div>
