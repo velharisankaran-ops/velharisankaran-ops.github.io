@@ -31,9 +31,9 @@ const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloomPass = new UnrealBloomPass(
   new THREE.Vector2(window.innerWidth, window.innerHeight),
-  0.30, // strength
-  0.55, // radius
-  0.76  // threshold
+  0.14, // subtle strength — crisp walls/paper, soft lamp halo only
+  0.35, // tight radius
+  1.15  // high HDR threshold so only emissive bulb & specular glints bloom
 );
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
