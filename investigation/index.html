@@ -35,10 +35,48 @@
 
   <nav class="hud-bottom">
     <button class="cam-btn active" data-preset="wide">01 · WIDE ROOM</button>
-    <button class="cam-btn" data-preset="wall">02 · EVIDENCE WALL</button>
+    <button class="cam-btn" data-preset="wall">02 · RESEARCH WALL</button>
     <button class="cam-btn" data-preset="desk">03 · RESEARCH DESK</button>
     <button class="cam-btn" data-preset="shelves">04 · ARCHIVE SHELVES</button>
+    <button class="cam-btn diary-btn" id="open-diary-btn">05 · FOUNDER DIARY</button>
   </nav>
+
+  <aside id="diary-modal" class="diary-modal hidden" aria-hidden="true">
+    <div class="diary-spread">
+      <button id="close-diary-btn" class="close-btn" aria-label="Close diary">✕ CLOSE</button>
+      <div class="diary-page page-left">
+        <div class="diary-kicker">FIELD DIARY · SUBJECT DOSSIER</div>
+        <h2>Velhari Sankaran</h2>
+        <p class="diary-sub">Founder &amp; Strategic Operations · India &amp; UAE</p>
+        <div class="diary-section">
+          <h3>VENTURES &amp; LEADERSHIP</h3>
+          <ul>
+            <li><strong>Velnex Business Management &amp; Operations FZE LLC</strong> — Founder &amp; Operations Manager (UAE)</li>
+            <li><strong>Green Summer Ventures LLP</strong> — Designated Partner</li>
+          </ul>
+        </div>
+        <div class="diary-section">
+          <h3>CORE DISCIPLINES</h3>
+          <p>Back-office architecture, business operations, digital marketing systems, and multimedia design.</p>
+        </div>
+      </div>
+      <div class="diary-page page-right">
+        <div class="diary-kicker">PORTFOLIO &amp; DIRECT DISPATCH</div>
+        <div class="diary-section">
+          <h3>ACTIVE INVESTIGATION</h3>
+          <p><strong>Case 001 — The Reality of Existence:</strong> Mapping cosmic origin, Earth, life, consciousness, civilisation, and meaning across the main corkboard wall.</p>
+        </div>
+        <div class="diary-section">
+          <h3>DIRECT CHANNELS</h3>
+          <div class="diary-links">
+            <a href="mailto:velharisankaran@gmail.com">velharisankaran@gmail.com</a>
+            <a href="https://wa.me/919567092833?text=Hi%20Velhari,%20connecting%20via%20your%203D%20site" target="_blank" rel="noopener noreferrer">WhatsApp: +91 95670 92833</a>
+            <a href="https://velharisankaran-ops.github.io/" target="_blank" rel="noopener noreferrer">Main Portfolio Archive ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <script type="module" src="./app.js"></script>
 </body>
