@@ -447,6 +447,28 @@
   }
   .im-pilot-v { font-size: 10pt; font-weight: 700; color: #0F2D52; line-height: 1.25; }
   .im-pilot-s { font-size: 7.6pt; color: #475569; margin-top: 2px; }
+  .im-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #cbd5e1;
+    margin-top: 0;
+  }
+  .im-meta-col {
+    padding: 9px 12px 9px 0;
+    border-right: 1px solid #e2e8f0;
+  }
+  .im-meta-col:last-child {
+    border-right: none;
+    padding-left: 14px;
+    padding-right: 0;
+  }
+  .im-meta-line {
+    font-size: 8pt;
+    color: #1e293b;
+    line-height: 1.45;
+    margin-top: 3px;
+  }
+  .im-meta-line strong { color: #0F2D52; }
 
   /* Meta Ad & Lead Qualification Setup (Page 6) */
   .qf-subhead {
@@ -1050,14 +1072,16 @@
     </div>
   </div>
 
-  <div class="ed-list" style="margin-top:4px;">
-    <div class="ed-row" style="padding:8px 2px;">
-      <div class="ed-label">Target Coverage</div>
-      <div class="ed-content"><strong>Central Kerala Priority:</strong> Kochi, Ernakulam, Aluva, Kalamassery, Thrippunithura &nbsp;&middot;&nbsp; <strong>Age:</strong> 28–55</div>
+  <div class="im-meta-grid">
+    <div class="im-meta-col">
+      <div class="im-pilot-k">Target Coverage &middot; Central Kerala</div>
+      <div class="im-meta-line"><strong>Locations:</strong> Kochi, Ernakulam, Aluva, Kalamassery, Thrippunithura</div>
+      <div class="im-meta-line"><strong>Audience Age:</strong> 28&ndash;55 Years</div>
     </div>
-    <div class="ed-row" style="padding:8px 2px;">
-      <div class="ed-label">Meta Ad Types</div>
-      <div class="ed-content"><strong>Lead Capture:</strong> Instant Form &amp; Click-to-WhatsApp &nbsp;&middot;&nbsp; <strong>Formats:</strong> Single Image (4:5 Feed / 9:16 Stories), Carousel &amp; Short Video / Reels</div>
+    <div class="im-meta-col">
+      <div class="im-pilot-k">Meta Ad Types</div>
+      <div class="im-meta-line"><strong>Lead Capture:</strong> Instant Form &amp; Click-to-WhatsApp</div>
+      <div class="im-meta-line"><strong>Formats:</strong> Single Image (4:5 Feed / 9:16 Stories), Carousel, Short Video / Reels</div>
     </div>
   </div>
 
