@@ -416,6 +416,37 @@
   }
   .im-asset strong { display: block; color: #0F2D52; font-size: 9.6pt; margin-bottom: 3px; }
   .im-asset span { font-size: 8pt; color: #334155; display: block; line-height: 1.4; }
+  .im-pilot-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 14px 0 6px 0;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid #0F2D52;
+  }
+  .im-pilot-head strong { font-size: 9.2pt; color: #0F2D52; letter-spacing: 0.3px; }
+  .im-pilot-head span { font-size: 8pt; color: #64748b; font-style: italic; }
+  .im-pilot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid #cbd5e1;
+  }
+  .im-pilot-cell {
+    padding: 9px 10px 9px 0;
+    border-right: 1px solid #e2e8f0;
+  }
+  .im-pilot-cell:not(:first-child) { padding-left: 12px; }
+  .im-pilot-cell:last-child { border-right: none; padding-right: 0; }
+  .im-pilot-k {
+    font-size: 7.3pt;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .im-pilot-v { font-size: 10pt; font-weight: 700; color: #0F2D52; line-height: 1.25; }
+  .im-pilot-s { font-size: 7.6pt; color: #475569; margin-top: 2px; }
 
   /* Product Catalogue: clean 3-step distribution flow + editorial lists */
   .dist-flow {
@@ -948,14 +979,37 @@
     </div>
   </div>
 
-  <div class="ed-list" style="margin-top:8px;">
-    <div class="ed-row" style="padding:8px 2px;">
-      <div class="ed-label">Initial Test Budget</div>
-      <div class="ed-content"><strong>₹1,500 Lifetime Budget</strong> over <strong>7 Days</strong> (~₹214/day; ₹1,770 incl. 18% GST if prepaid) &nbsp;&middot;&nbsp; Expected: <strong>10–20 leads</strong> &nbsp;&middot;&nbsp; Schedule: 8:00 AM – 10:00 PM IST.</div>
+  <div class="im-pilot-head">
+    <strong>Initial Lead-Gen Pilot Plan</strong>
+    <span>Proposed by Velhari Sankaran</span>
+  </div>
+  <div class="im-pilot-grid">
+    <div class="im-pilot-cell">
+      <div class="im-pilot-k">Pilot Budget</div>
+      <div class="im-pilot-v">₹1,500</div>
+      <div class="im-pilot-s">₹1,770 incl. 18% GST</div>
     </div>
+    <div class="im-pilot-cell">
+      <div class="im-pilot-k">Duration</div>
+      <div class="im-pilot-v">7 Days</div>
+      <div class="im-pilot-s">~₹214 / day lifetime</div>
+    </div>
+    <div class="im-pilot-cell">
+      <div class="im-pilot-k">Expected Leads</div>
+      <div class="im-pilot-v">10–20</div>
+      <div class="im-pilot-s">Care Health enquiries</div>
+    </div>
+    <div class="im-pilot-cell">
+      <div class="im-pilot-k">Ad Schedule</div>
+      <div class="im-pilot-v">8 AM – 10 PM</div>
+      <div class="im-pilot-s">IST daily delivery</div>
+    </div>
+  </div>
+
+  <div class="ed-list" style="margin-top:4px;">
     <div class="ed-row" style="padding:8px 2px;">
       <div class="ed-label">Target Coverage</div>
-      <div class="ed-content">Central Kerala Priority (Kochi, Ernakulam, Aluva, Kalamassery, Thrippunithura &nbsp;&middot;&nbsp; Age 28–55).</div>
+      <div class="ed-content"><strong>Central Kerala Priority:</strong> Kochi, Ernakulam, Aluva, Kalamassery, Thrippunithura &nbsp;&middot;&nbsp; <strong>Age:</strong> 28–55</div>
     </div>
   </div>
 
