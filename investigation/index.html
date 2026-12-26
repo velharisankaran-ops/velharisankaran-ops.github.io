@@ -26,20 +26,15 @@
   <canvas id="scene-canvas"></canvas>
 
   <header class="hud-top">
-    <div class="case-meta">
-      <span class="badge">CASE 001</span>
-      <span class="title">THE REALITY OF EXISTENCE · ROOM PROTOTYPE</span>
+    <div class="hud-left">
+      <button id="back-btn" class="back-btn hidden" aria-label="Back to room overview">← BACK</button>
+      <div class="case-meta">
+        <span class="badge">CASE 001</span>
+        <span class="title">THE REALITY OF EXISTENCE</span>
+      </div>
     </div>
-    <div id="inspect-readout" class="inspect-readout">HOVER / CLICK AN OBJECT TO INSPECT</div>
+    <div id="inspect-readout" class="inspect-readout">CLICK ANY OBJECT TO FOCUS</div>
   </header>
-
-  <nav class="hud-bottom">
-    <button class="cam-btn active" data-preset="wide">01 · WIDE ROOM</button>
-    <button class="cam-btn" data-preset="wall">02 · RESEARCH WALL</button>
-    <button class="cam-btn" data-preset="desk">03 · RESEARCH DESK</button>
-    <button class="cam-btn" data-preset="shelves">04 · ARCHIVE SHELVES</button>
-    <button class="cam-btn diary-btn" id="open-diary-btn">05 · FOUNDER DIARY</button>
-  </nav>
 
   <aside id="diary-modal" class="diary-modal hidden" aria-hidden="true">
     <div class="diary-spread">

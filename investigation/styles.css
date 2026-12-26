@@ -79,6 +79,30 @@ html, body {
   pointer-events: none;
   z-index: 10;
 }
+.hud-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.back-btn {
+  pointer-events: auto;
+  background: rgba(12, 13, 16, 0.88);
+  color: var(--paper);
+  border: 1px solid var(--paper);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.back-btn:hover {
+  background: rgba(184, 58, 45, 0.28);
+  border-color: var(--accent);
+}
+.back-btn.hidden {
+  display: none;
+}
 .case-meta {
   display: flex;
   align-items: center;

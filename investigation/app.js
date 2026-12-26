@@ -150,6 +150,7 @@ const PRESETS = {
   shelves: { pos: new THREE.Vector3(1.8, 1.55, 0.6),    target: new THREE.Vector3(-4.2, 1.35, -1.4) },
 };
 
+const backBtn = document.getElementById('back-btn');
 let transition = null;
 function goToPreset(key) {
   const p = PRESETS[key];
@@ -161,12 +162,17 @@ function goToPreset(key) {
     endTarget: p.target.clone(),
     t: 0,
   };
-  document.querySelectorAll('.cam-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === key));
+  if (backBtn) {
+    backBtn.classList.toggle('hidden', key === 'wide');
+  }
 }
 
-document.querySelectorAll('.cam-btn').forEach(btn => {
-  if (btn.dataset.preset) btn.addEventListener('click', () => goToPreset(btn.dataset.preset));
-});
+if (backBtn) {
+  backBtn.addEventListener('click', () => {
+    closeDiary();
+    goToPreset('wide');
+  });
+}
 
 const interactables = [];
 const loader = new GLTFLoader();
@@ -223,9 +229,8 @@ loader.load(
   }
 );
 
-// Diary & Raycast Inspection
+// Diary & Click-to-Focus Raycast Inspection
 const diaryModal = document.getElementById('diary-modal');
-const openDiaryBtn = document.getElementById('open-diary-btn');
 const closeDiaryBtn = document.getElementById('close-diary-btn');
 
 function openDiary() {
@@ -237,12 +242,39 @@ function closeDiary() {
   diaryModal.classList.add('hidden');
   diaryModal.setAttribute('aria-hidden', 'true');
 }
-openDiaryBtn.addEventListener('click', openDiary);
-closeDiaryBtn.addEventListener('click', closeDiary);
-diaryModal.addEventListener('click', (e) => { if (e.target === diaryModal) closeDiary(); });
+closeDiaryBtn.addEventListener('click', () => {
+  closeDiary();
+  goToPreset('wide');
+});
+diaryModal.addEventListener('click', (e) => {
+  if (e.target === diaryModal) {
+    closeDiary();
+    goToPreset('wide');
+  }
+});
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeDiary();
+    goToPreset('wide');
+  }
+});
+
+function getPresetForObject(name) {
+  if (/Desk_Notebook/i.test(name)) return 'diary';
+  if (/Subject_|Evidence_|Corkboard/i.test(name)) return 'wall';
+  if (/Shelf_|Archive_/i.test(name)) return 'shelves';
+  if (/Desk_|Drawer|Chair|Lamp|Mug|Magnifier|Pen/i.test(name)) return 'desk';
+  return null;
+}
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
+let downPos = { x: 0, y: 0 };
+
+canvas.addEventListener('pointerdown', (e) => {
+  downPos = { x: e.clientX, y: e.clientY };
+});
+
 window.addEventListener('pointermove', (e) => {
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
@@ -250,22 +282,36 @@ window.addEventListener('pointermove', (e) => {
   const hits = raycaster.intersectObjects(interactables, false);
   if (hits.length > 0) {
     const name = hits[0].object.name;
-    readoutEl.textContent = /Desk_Notebook/i.test(name)
-      ? 'CLICK TO OPEN FOUNDER DIARY (PORTFOLIO)'
-      : `OBJECT: ${name.replace(/_/g, ' ').toUpperCase()}`;
-    canvas.style.cursor = 'pointer';
+    const preset = getPresetForObject(name);
+    if (preset === 'diary') {
+      readoutEl.textContent = 'CLICK TO OPEN FOUNDER DIARY';
+    } else if (preset) {
+      readoutEl.textContent = `CLICK TO FOCUS: ${name.replace(/_/g, ' ').toUpperCase()}`;
+    } else {
+      readoutEl.textContent = name.replace(/_/g, ' ').toUpperCase();
+    }
+    canvas.style.cursor = preset ? 'pointer' : 'grab';
   } else {
-    readoutEl.textContent = 'DRAG TO ORBIT · SCROLL TO ZOOM';
+    readoutEl.textContent = 'CLICK ANY OBJECT TO FOCUS';
     canvas.style.cursor = 'grab';
   }
 });
 
 canvas.addEventListener('click', (e) => {
+  // Ignore orbit drags
+  if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
   pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObjects(interactables, false);
-  if (hits.length > 0 && /Desk_Notebook/i.test(hits[0].object.name)) openDiary();
+  if (hits.length > 0) {
+    const preset = getPresetForObject(hits[0].object.name);
+    if (preset === 'diary') {
+      openDiary();
+    } else if (preset) {
+      goToPreset(preset);
+    }
+  }
 });
 
 window.addEventListener('resize', () => {
