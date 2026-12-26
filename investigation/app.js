@@ -117,12 +117,44 @@ function makeProceduralTex(kind, repeatX = 1, repeatY = 1) {
 }
 
 const TEX = {
-  cork:    makeProceduralTex('cork', 5, 2),
-  wood:    makeProceduralTex('wood', 3, 3),
-  plaster: makeProceduralTex('plaster', 4, 2),
-  leather: makeProceduralTex('leather', 3, 3),
-  paper:   makeProceduralTex('paper', 1, 1),
+  cork:    makeProceduralTex('cork', 1.4, 1.4),
+  wood:    makeProceduralTex('wood', 1.2, 1.2),
+  plaster: makeProceduralTex('plaster', 0.8, 0.8),
+  leather: makeProceduralTex('leather', 2.0, 2.0),
+  paper:   makeProceduralTex('paper', 2.5, 2.5),
 };
+
+// Generate box-projected UVs for Blender meshes exported without a UVMap
+function ensureBoxUVs(obj) {
+  const geom = obj.geometry;
+  if (!geom || geom.attributes.uv) return;
+  const pos = geom.attributes.position;
+  const nrm = geom.attributes.normal;
+  if (!pos || !nrm) return;
+  const sx = obj.scale.x || 1;
+  const sy = obj.scale.y || 1;
+  const sz = obj.scale.z || 1;
+  const uvs = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) * sx;
+    const y = pos.getY(i) * sy;
+    const z = pos.getZ(i) * sz;
+    const ax = Math.abs(nrm.getX(i));
+    const ay = Math.abs(nrm.getY(i));
+    const az = Math.abs(nrm.getZ(i));
+    let u, v;
+    if (ax >= ay && ax >= az) {
+      u = z; v = y;
+    } else if (ay >= ax && ay >= az) {
+      u = x; v = z;
+    } else {
+      u = x; v = y;
+    }
+    uvs[i * 2] = u;
+    uvs[i * 2 + 1] = v;
+  }
+  geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+}
 
 const MAT_RULES = [
   [/Corkboard/i,       { tex: TEX.cork,    bump: 0.025, rough: 0.90, metal: 0.0 }],
@@ -183,6 +215,7 @@ loader.load(
       if (obj.isMesh) {
         obj.castShadow = true;
         obj.receiveShadow = true;
+        ensureBoxUVs(obj);
         for (const [re, cfg] of MAT_RULES) {
           if (re.test(obj.name) && obj.material) {
             obj.material = obj.material.clone();
