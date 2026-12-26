@@ -1,6 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const canvas = document.getElementById('scene-canvas');
 const loaderEl = document.getElementById('loader');
@@ -11,16 +15,28 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
+renderer.toneMappingExposure = 1.18;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x090a0d);
-scene.fog = new THREE.FogExp2(0x090a0d, 0.045);
+scene.background = new THREE.Color(0x08090c);
+scene.fog = new THREE.FogExp2(0x08090c, 0.052);
 
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 40);
-camera.position.set(0, 1.65, 2.95);
+camera.position.set(0, 1.65, 2.85);
+
+// Post-processing: RenderPass -> UnrealBloomPass -> OutputPass
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  0.30, // strength
+  0.55, // radius
+  0.76  // threshold
+);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
@@ -31,7 +47,6 @@ controls.maxDistance = 5.2;
 controls.minPolarAngle = 0.25;
 controls.maxPolarAngle = Math.PI * 0.50;
 
-// Strict room bounds so visitors never move outside the 10x7x3.5m room
 const ROOM_BOUNDS = {
   camMin: new THREE.Vector3(-4.2, 0.55, -2.95),
   camMax: new THREE.Vector3( 4.2, 3.05,  2.95),
@@ -39,24 +54,110 @@ const ROOM_BOUNDS = {
   tgtMax: new THREE.Vector3( 4.4, 2.85,  2.50),
 };
 
-// Subtle cool archive fill (complementing Blender's exported warm spot/point lights)
-const hemi = new THREE.HemisphereLight(0x4b5c7a, 0x0e0b08, 0.35);
+// Cool nocturnal archive fill + subtle warm desk bounce
+const hemi = new THREE.HemisphereLight(0x4a5d80, 0x17110c, 0.36);
 scene.add(hemi);
 
-const MAT_PALETTE = [
-  [/Corkboard/i, 0x4a311f, 0.90, 0.0],
-  [/Wall_|Ceiling/i, 0x15171d, 0.92, 0.0],
-  [/Floor|Timber|Beam|Baseboard|Desk_Top|Underframe|Drawer_Body|Drawer_Front|Desk_Leg|Shelf_|Chair_Arm|Magnifier_Handle/i, 0x24170f, 0.55, 0.0],
-  [/Blotter|Cushion|Notebook_Cover/i, 0x1c110d, 0.62, 0.0],
-  [/Shade/i, 0x0d4a26, 0.25, 0.0],
-  [/Brass|Foot|Pull|Rim|Pen|Caster|Lamp_Base|Lamp_Neck/i, 0xc79a3b, 0.28, 0.92],
-  [/Steel|Column|Star_Leg|Track_/i, 0x1c1f24, 0.42, 0.85],
-  [/Dossier|Page/i, 0xbfb297, 0.85, 0.0],
-  [/Mug$/i, 0x25282c, 0.22, 0.0],
-  [/Coffee/i, 0x120905, 0.08, 0.0],
+// --- Procedural CanvasTexture Generators (Diffuse + Bump) ---
+function makeProceduralTex(kind, repeatX = 1, repeatY = 1) {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+
+  if (kind === 'cork') {
+    ctx.fillStyle = '#4e3421';
+    ctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 16000; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      const r = 1 + Math.random() * 2.8;
+      const shade = Math.random();
+      ctx.fillStyle = shade > 0.65 ? 'rgba(130,88,52,0.45)' : (shade > 0.3 ? 'rgba(55,34,20,0.45)' : 'rgba(92,62,38,0.4)');
+      ctx.fillRect(x, y, r, r);
+    }
+  } else if (kind === 'wood') {
+    ctx.fillStyle = '#24160e';
+    ctx.fillRect(0, 0, 512, 512);
+    for (let y = 0; y < 512; y += 2) {
+      const v = Math.sin(y * 0.08) * 8 + (Math.random() - 0.5) * 14;
+      ctx.fillStyle = `rgb(${38 + v}, ${24 + v * 0.6}, ${15 + v * 0.4})`;
+      ctx.fillRect(0, y, 512, 2);
+    }
+    ctx.fillStyle = 'rgba(10, 6, 3, 0.55)';
+    for (let x = 0; x < 512; x += 128) ctx.fillRect(x, 0, 2, 512);
+  } else if (kind === 'plaster') {
+    ctx.fillStyle = '#16181e';
+    ctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 8000; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      const s = 2 + Math.random() * 6;
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(32,35,44,0.18)' : 'rgba(10,11,15,0.22)';
+      ctx.fillRect(x, y, s, s);
+    }
+  } else if (kind === 'leather') {
+    ctx.fillStyle = '#1c110d';
+    ctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 9000; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(48,30,22,0.28)' : 'rgba(12,7,5,0.32)';
+      ctx.beginPath();
+      ctx.arc(x, y, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (kind === 'paper') {
+    ctx.fillStyle = '#cfc3a8';
+    ctx.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 4000; i++) {
+      ctx.fillStyle = 'rgba(120,105,82,0.08)';
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+    }
+    ctx.strokeStyle = 'rgba(90, 110, 130, 0.22)';
+    ctx.lineWidth = 1;
+    for (let y = 32; y < 512; y += 28) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(512, y);
+      ctx.stroke();
+    }
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const TEX = {
+  cork:    makeProceduralTex('cork', 5, 2),
+  wood:    makeProceduralTex('wood', 3, 3),
+  plaster: makeProceduralTex('plaster', 4, 2),
+  leather: makeProceduralTex('leather', 3, 3),
+  paper:   makeProceduralTex('paper', 1, 1),
+};
+
+const MAT_RULES = [
+  [/Corkboard/i,       { tex: TEX.cork,    bump: 0.025, rough: 0.90, metal: 0.0 }],
+  [/Wall_|Ceiling/i,   { tex: TEX.plaster, bump: 0.015, rough: 0.92, metal: 0.0 }],
+  [/Floor|Timber|Beam|Baseboard|Desk_Top|Underframe|Drawer_Body|Drawer_Front|Desk_Leg|Shelf_|Chair_Arm|Magnifier_Handle/i,
+                       { tex: TEX.wood,    bump: 0.012, rough: 0.48, metal: 0.0 }],
+  [/Blotter|Cushion|Notebook_Cover/i,
+                       { tex: TEX.leather, bump: 0.015, rough: 0.58, metal: 0.0 }],
+  [/Dossier|Page/i,    { tex: TEX.paper,   bump: 0.004, rough: 0.85, metal: 0.0 }],
+  [/Shade/i,           { hex: 0x0d4a26,    rough: 0.18, metal: 0.0 }],
+  [/Lamp_Bulb/i,       { hex: 0xffd28a,    emissive: 0xffb85c, emissiveIntensity: 3.5, rough: 0.2 }],
+  [/Brass|Foot|Pull|Rim|Pen|Caster|Lamp_Base|Lamp_Neck/i,
+                       { hex: 0xc99c3b,    rough: 0.24, metal: 0.94 }],
+  [/Steel|Column|Star_Leg|Track_/i,
+                       { hex: 0x1b1e24,    rough: 0.38, metal: 0.86 }],
+  [/Mug$/i,            { hex: 0x25282c,    rough: 0.18, metal: 0.0 }],
+  [/Coffee/i,          { hex: 0x100804,    rough: 0.05, metal: 0.0 }],
 ];
 
-// Camera Presets (glTF Y-up coordinates)
 const PRESETS = {
   wide:    { pos: new THREE.Vector3(0.0, 1.65, 2.85),   target: new THREE.Vector3(0.0, 1.55, -2.2) },
   wall:    { pos: new THREE.Vector3(0.0, 1.78, 0.35),   target: new THREE.Vector3(0.0, 1.75, -3.35) },
@@ -80,10 +181,9 @@ function goToPreset(key) {
 }
 
 document.querySelectorAll('.cam-btn').forEach(btn => {
-  btn.addEventListener('click', () => goToPreset(btn.dataset.preset));
+  if (btn.dataset.preset) btn.addEventListener('click', () => goToPreset(btn.dataset.preset));
 });
 
-// Load Blender GLB
 const interactables = [];
 const loader = new GLTFLoader();
 loader.load(
@@ -93,12 +193,23 @@ loader.load(
       if (obj.isMesh) {
         obj.castShadow = true;
         obj.receiveShadow = true;
-        for (const [re, hex, rough, metal] of MAT_PALETTE) {
+        for (const [re, cfg] of MAT_RULES) {
           if (re.test(obj.name) && obj.material) {
             obj.material = obj.material.clone();
-            obj.material.color.setHex(hex);
-            obj.material.roughness = rough;
-            obj.material.metalness = metal;
+            if (cfg.tex) {
+              obj.material.map = cfg.tex;
+              obj.material.bumpMap = cfg.tex;
+              obj.material.bumpScale = cfg.bump;
+              obj.material.color.setHex(0xffffff);
+            }
+            if (cfg.hex !== undefined) obj.material.color.setHex(cfg.hex);
+            if (cfg.emissive !== undefined) {
+              obj.material.emissive.setHex(cfg.emissive);
+              obj.material.emissiveIntensity = cfg.emissiveIntensity;
+            }
+            obj.material.roughness = cfg.rough;
+            obj.material.metalness = cfg.metal ?? 0.0;
+            obj.material.needsUpdate = true;
             break;
           }
         }
@@ -106,9 +217,13 @@ loader.load(
       }
       if (obj.isLight) {
         obj.castShadow = true;
-        obj.intensity *= 0.0022;
-        obj.shadow.bias = -0.0004;
+        obj.intensity *= 0.0024;
+        obj.shadow.mapSize.set(2048, 2048);
+        obj.shadow.bias = -0.0003;
         obj.shadow.normalBias = 0.035;
+        if (obj.isSpotLight) {
+          obj.penumbra = 0.82; // soft feathered spotlight edge
+        }
       }
     });
     scene.add(gltf.scene);
@@ -116,9 +231,7 @@ loader.load(
     setTimeout(() => loaderEl.classList.add('hidden'), 250);
   },
   (xhr) => {
-    if (xhr.total > 0) {
-      barFill.style.width = `${Math.round((xhr.loaded / xhr.total) * 95)}%`;
-    }
+    if (xhr.total > 0) barFill.style.width = `${Math.round((xhr.loaded / xhr.total) * 95)}%`;
   },
   (err) => {
     readoutEl.textContent = 'FAILED TO LOAD 3D SCENE';
@@ -126,7 +239,7 @@ loader.load(
   }
 );
 
-// Raycast inspection & click-to-open Diary
+// Diary & Raycast Inspection
 const diaryModal = document.getElementById('diary-modal');
 const openDiaryBtn = document.getElementById('open-diary-btn');
 const closeDiaryBtn = document.getElementById('close-diary-btn');
@@ -142,9 +255,7 @@ function closeDiary() {
 }
 openDiaryBtn.addEventListener('click', openDiary);
 closeDiaryBtn.addEventListener('click', closeDiary);
-diaryModal.addEventListener('click', (e) => {
-  if (e.target === diaryModal) closeDiary();
-});
+diaryModal.addEventListener('click', (e) => { if (e.target === diaryModal) closeDiary(); });
 
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
@@ -155,11 +266,9 @@ window.addEventListener('pointermove', (e) => {
   const hits = raycaster.intersectObjects(interactables, false);
   if (hits.length > 0) {
     const name = hits[0].object.name;
-    if (/Desk_Notebook/i.test(name)) {
-      readoutEl.textContent = 'CLICK TO OPEN FOUNDER DIARY (PORTFOLIO)';
-    } else {
-      readoutEl.textContent = `OBJECT: ${name.replace(/_/g, ' ').toUpperCase()}`;
-    }
+    readoutEl.textContent = /Desk_Notebook/i.test(name)
+      ? 'CLICK TO OPEN FOUNDER DIARY (PORTFOLIO)'
+      : `OBJECT: ${name.replace(/_/g, ' ').toUpperCase()}`;
     canvas.style.cursor = 'pointer';
   } else {
     readoutEl.textContent = 'DRAG TO ORBIT · SCROLL TO ZOOM';
@@ -172,15 +281,14 @@ canvas.addEventListener('click', (e) => {
   pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObjects(interactables, false);
-  if (hits.length > 0 && /Desk_Notebook/i.test(hits[0].object.name)) {
-    openDiary();
-  }
+  if (hits.length > 0 && /Desk_Notebook/i.test(hits[0].object.name)) openDiary();
 });
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
 });
 
 const clock = new THREE.Clock();
@@ -195,9 +303,8 @@ function animate() {
     if (transition.t >= 1) transition = null;
   }
   controls.update();
-  // Clamp camera & target strictly inside the 10x7x3.5m room
   controls.target.clamp(ROOM_BOUNDS.tgtMin, ROOM_BOUNDS.tgtMax);
   camera.position.clamp(ROOM_BOUNDS.camMin, ROOM_BOUNDS.camMax);
-  renderer.render(scene, camera);
+  composer.render();
 }
 animate();
