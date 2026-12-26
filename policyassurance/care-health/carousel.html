@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Health Insurance - Central Kerala 3-Page Meta Carousel (1080x1350)</title>
+<style>
+  @page {
+    size: 1080px 1350px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #e2e8f0;
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    color: #0f172a;
+  }
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    margin: 0 auto 24px auto;
+    background: #ffffff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+  }
+  @media print {
+    body { background: #ffffff; }
+    .slide { margin: 0; }
+  }
+
+  /* Shared Header Bar */
+  .top-bar {
+    background: #004A8F;
+    padding: 44px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 10px solid #FFE100;
+  }
+  .brand-pill {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-circle {
+    width: 112px;
+    height: 112px;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+  .brand-text strong {
+    display: block;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+  }
+  .brand-text span {
+    display: block;
+    color: #FFE100;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .slide-badge {
+    background: #FFE100;
+    color: #003E75;
+    font-size: 22px;
+    font-weight: 800;
+    padding: 14px 26px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .body-pad {
+    padding: 56px 64px 48px 64px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Slide 1 */
+  .hero-title {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 1.08;
+    color: #003E75;
+    margin: 0 0 26px 0;
+  }
+  .hero-title span {
+    color: #005DAA;
+  }
+  .hero-sub {
+    font-size: 32px;
+    line-height: 1.42;
+    color: #334155;
+    margin: 0 0 44px 0;
+  }
+  .cover-label {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #005DAA;
+    margin-bottom: 20px;
+  }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .cover-card {
+    border: 3px solid #005DAA;
+    background: #f0f7ff;
+    padding: 36px 20px;
+    text-align: center;
+    border-radius: 10px;
+  }
+  .cover-card.featured {
+    background: #005DAA;
+    color: #ffffff;
+  }
+  .cover-card strong {
+    display: block;
+    font-size: 54px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .cover-card span {
+    font-size: 24px;
+    font-weight: 700;
+    opacity: 0.92;
+  }
+  .seg-strip {
+    background: #fffdf2;
+    border: 2px solid #eab308;
+    border-left: 12px solid #FFE100;
+    padding: 26px 32px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #003E75;
+    line-height: 1.4;
+  }
+
+  /* Slide 2 */
+  .s2-title {
+    font-size: 58px;
+    font-weight: 900;
+    color: #003E75;
+    margin: 0 0 34px 0;
+    line-height: 1.12;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 38px;
+  }
+  .stat-box {
+    background: #f4f8fc;
+    border-top: 8px solid #005DAA;
+    padding: 34px 18px;
+    text-align: center;
+  }
+  .stat-box strong {
+    display: block;
+    font-size: 58px;
+    font-weight: 900;
+    color: #005DAA;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+  .stat-box span {
+    font-size: 23px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.3;
+    display: block;
+  }
+  .chronic-box {
+    background: #004A8F;
+    color: #ffffff;
+    padding: 34px 36px;
+    border-left: 14px solid #FFE100;
+    margin-bottom: 34px;
+  }
+  .chronic-box h3 {
+    margin: 0 0 14px 0;
+    font-size: 34px;
+    font-weight: 800;
+    color: #FFE100;
+  }
+  .chronic-tags {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #ffffff;
+  }
+  .feat-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .feat-box {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-bottom: 8px solid #FFE100;
+    padding: 28px 26px;
+  }
+  .feat-box strong {
+    display: block;
+    font-size: 30px;
+    color: #003E75;
+    margin-bottom: 8px;
+  }
+  .feat-box span {
+    font-size: 24px;
+    color: #334155;
+    line-height: 1.38;
+  }
+
+  /* Slide 3 */
+  .plan-row {
+    border: 2px solid #cbd5e1;
+    border-left: 12px solid #005DAA;
+    background: #f8fbff;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+  }
+  .plan-row.senior {
+    border-left-color: #eab308;
+    background: #fffdf2;
+  }
+  .plan-row strong {
+    display: block;
+    font-size: 34px;
+    color: #003E75;
+    margin-bottom: 6px;
+  }
+  .plan-row span {
+    font-size: 25px;
+    color: #334155;
+    line-height: 1.38;
+  }
+  .cta-box {
+    background: #FFE100;
+    color: #003E75;
+    padding: 36px 40px;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 10px;
+    margin-bottom: 22px;
+  }
+  .cta-box strong {
+    display: block;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .cta-box span {
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .legal-note {
+    font-size: 18px;
+    color: #64748b;
+    line-height: 1.38;
+    border-top: 2px solid #cbd5e1;
+    padding-top: 16px;
+  }
+
+  /* Footer Strip */
+  .slide-foot {
+    background: #f1f5f9;
+    padding: 22px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #003E75;
+    border-top: 2px solid #cbd5e1;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: HOOK ==================== -->
+<div class="slide">
+  <div class="top-bar">
+    <div class="brand-pill">
+      <div class="logo-circle">
+        <img src="../assets/care-health-logo.png" alt="Care Health Insurance">
+      </div>
+      <div class="brand-text">
+        <strong>Care Health Insurance</strong>
+        <span>Health Protection &middot; Kerala</span>
+      </div>
+    </div>
+    <div class="slide-badge">Kochi &amp; Central Kerala</div>
+  </div>
+
+  <div class="body-pad">
+    <div>
+      <h1 class="hero-title">Protect What Matters.<br><span>For a Healthier Tomorrow.</span></h1>
+      <p class="hero-sub">Comprehensive health cover for <strong>Families, Individuals &amp; Senior Citizens (60+)</strong> across Kochi, Ernakulam, Aluva, Kalamassery &amp; Thrippunithura.</p>
+
+      <div class="cover-label">Choose Your Coverage Amount</div>
+      <div class="cover-grid">
+        <div class="cover-card">
+          <strong>&#8377;5 Lakh</strong>
+          <span>Essential Cover</span>
+        </div>
+        <div class="cover-card featured">
+          <strong>&#8377;10 Lakh</strong>
+          <span>Popular Choice</span>
+        </div>
+        <div class="cover-card">
+          <strong>Unlimited*</strong>
+          <span>Maximum Cover</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="seg-strip">
+      Single Private AC Room &amp; Any Category Room* Options Available
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Slide 1 of 3 &middot; Care Health Insurance</span>
+    <span>Swipe to see hospital benefits &rarr;</span>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 2: TRUST & BENEFITS ==================== -->
+<div class="slide">
+  <div class="top-bar">
+    <div class="brand-pill">
+      <div class="logo-circle">
+        <img src="../assets/care-health-logo.png" alt="Care Health Insurance">
+      </div>
+      <div class="brand-text">
+        <strong>Care Health Insurance</strong>
+        <span>Why Choose Care Health</span>
+      </div>
+    </div>
+    <div class="slide-badge">Cashless Network</div>
+  </div>
+
+  <div class="body-pad">
+    <div>
+      <h2 class="s2-title">Trusted Care When Your Family Needs It Most.</h2>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong>96.6%</strong>
+          <span>Claim Settlement Ratio*</span>
+        </div>
+        <div class="stat-box">
+          <strong>22,100+</strong>
+          <span>Cashless Healthcare Providers*</span>
+        </div>
+        <div class="stat-box">
+          <strong>15 Cr+</strong>
+          <span>Lives Covered Since Inception*</span>
+        </div>
+      </div>
+
+      <div class="chronic-box">
+        <h3>Day 1 Chronic Disease Cover* (Eligible Plans)</h3>
+        <div class="chronic-tags">
+          Diabetes &nbsp;&middot;&nbsp; Blood Pressure &nbsp;&middot;&nbsp; Cholesterol &nbsp;&middot;&nbsp; Asthma &nbsp;&middot;&nbsp; Thyroid
+        </div>
+      </div>
+
+      <div class="feat-2col">
+        <div class="feat-box">
+          <strong>2-Hr+ In-Patient Treatment*</strong>
+          <span>No 24-hour hospital stay required for eligible treatments.</span>
+        </div>
+        <div class="feat-box">
+          <strong>Cashless Hospitalisation</strong>
+          <span>Show e-card at 22,100+ hospitals &mdash; insurer settles directly.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Slide 2 of 3 &middot; Care Health Insurance</span>
+    <span>Swipe for plan options &amp; quote &rarr;</span>
+  </div>
+</div>
+
+<!-- ==================== SLIDE 3: PLANS & CTA ==================== -->
+<div class="slide">
+  <div class="top-bar">
+    <div class="brand-pill">
+      <div class="logo-circle">
+        <img src="../assets/care-health-logo.png" alt="Care Health Insurance">
+      </div>
+      <div class="brand-text">
+        <strong>Care Health Insurance</strong>
+        <span>Plan Options &amp; Quote</span>
+      </div>
+    </div>
+    <div class="slide-badge">60-Second Quote</div>
+  </div>
+
+  <div class="body-pad">
+    <div>
+      <h2 class="s2-title" style="margin-bottom:26px;">Select the Right Plan for Your Family.</h2>
+
+      <div class="plan-row">
+        <strong>Family Health Plan</strong>
+        <span>One shared cover pool for self, spouse &amp; children with annual claim-free bonus*.</span>
+      </div>
+
+      <div class="plan-row">
+        <strong>Individual Health Plan</strong>
+        <span>100% dedicated sum insured covering room, ICU, surgery, tests &amp; medicines.</span>
+      </div>
+
+      <div class="plan-row senior">
+        <strong>Senior Citizen (60+) &middot; Low-Cost Options</strong>
+        <span>Affordable senior-friendly premiums with Day 1 chronic cover option*.</span>
+      </div>
+
+      <div class="cta-box">
+        <strong>TAP &ldquo;GET QUOTE&rdquo; BELOW</strong>
+        <span>Quick 5-question form &middot; Personalized comparison in 15&ndash;30 mins</span>
+      </div>
+    </div>
+
+    <div class="legal-note">
+      <strong>Important Information:</strong> *96.6% Claim Settlement Ratio, 22,100+ Cashless Healthcare Providers, and 15 Crore+ Lives Covered are as per Care Health Insurance&rsquo;s published figures. Day 1 chronic cover, low-cost senior citizen options, unlimited cover, 2-hr+ admission, and room categories are strictly subject to plan eligibility, medical underwriting, waiting periods, exclusions, and official policy wording of Care Health Insurance Ltd.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Slide 3 of 3 &middot; Care Health Insurance</span>
+    <span>Central Kerala &middot; Age 28&ndash;55</span>
+  </div>
+</div>
+
+</body>
+</html>
