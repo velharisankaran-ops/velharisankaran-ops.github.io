@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASE FILE 001 — The Reality of Existence | Velhari Sankaran</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-box">
+      <div class="stamp">CASE FILE 001 · ARCHIVE</div>
+      <div class="loader-title">LOADING INVESTIGATION ROOM…</div>
+      <div class="bar-track"><div id="bar-fill"></div></div>
+    </div>
+  </div>
+
+  <canvas id="scene-canvas"></canvas>
+
+  <header class="hud-top">
+    <div class="case-meta">
+      <span class="badge">CASE 001</span>
+      <span class="title">THE REALITY OF EXISTENCE · ROOM PROTOTYPE</span>
+    </div>
+    <div id="inspect-readout" class="inspect-readout">HOVER / CLICK AN OBJECT TO INSPECT</div>
+  </header>
+
+  <nav class="hud-bottom">
+    <button class="cam-btn active" data-preset="wide">01 · WIDE ROOM</button>
+    <button class="cam-btn" data-preset="wall">02 · EVIDENCE WALL</button>
+    <button class="cam-btn" data-preset="desk">03 · RESEARCH DESK</button>
+    <button class="cam-btn" data-preset="shelves">04 · ARCHIVE SHELVES</button>
+  </nav>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

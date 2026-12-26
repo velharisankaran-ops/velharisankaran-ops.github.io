@@ -1,0 +1,131 @@
+:root {
+  --bg: #0c0d10;
+  --paper: #e6dfd1;
+  --muted: #9a9386;
+  --accent: #b83a2d;
+  --border: rgba(230, 223, 209, 0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--paper);
+  font-family: "Courier New", Courier, monospace;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #090a0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: opacity 0.6s ease;
+}
+#loader.hidden { opacity: 0; pointer-events: none; }
+
+.loader-box {
+  width: min(360px, 86vw);
+  border: 1px solid var(--border);
+  padding: 24px;
+  background: #111318;
+}
+.stamp {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 3px 8px;
+  margin-bottom: 12px;
+}
+.loader-title {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+.bar-track {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  overflow: hidden;
+}
+#bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--paper);
+  transition: width 0.2s ease;
+}
+
+.hud-top {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  z-index: 10;
+}
+.case-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(12, 13, 16, 0.78);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.badge {
+  color: var(--accent);
+  font-weight: bold;
+}
+.inspect-readout {
+  background: rgba(12, 13, 16, 0.78);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  z-index: 10;
+}
+.cam-btn {
+  background: rgba(12, 13, 16, 0.85);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.cam-btn:hover, .cam-btn.active {
+  color: var(--paper);
+  border-color: var(--paper);
+  background: rgba(28, 30, 36, 0.92);
+}
