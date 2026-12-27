@@ -87,6 +87,19 @@ function makeProceduralTex(kind, repeatX = 1, repeatY = 1) {
       ctx.arc(Math.random() * 512, Math.random() * 512, 1.4, 0, Math.PI * 2);
       ctx.fill();
     }
+  } else if (kind === 'navyCloth') {
+    ctx.fillStyle = '#182848';
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = 'rgba(42, 68, 118, 0.25)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 512; i += 4) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+    }
+    for (let i = 0; i < 6000; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? 'rgba(12,20,38,0.28)' : 'rgba(52,82,138,0.2)';
+      ctx.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+    }
   } else if (kind === 'paper') {
     ctx.fillStyle = '#cfc3a8';
     ctx.fillRect(0, 0, 512, 512);
@@ -104,11 +117,12 @@ function makeProceduralTex(kind, repeatX = 1, repeatY = 1) {
 }
 
 const TEX = {
-  cork:    makeProceduralTex('cork', 1.4, 1.4),
-  wood:    makeProceduralTex('wood', 1.2, 1.2),
-  plaster: makeProceduralTex('plaster', 0.8, 0.8),
-  leather: makeProceduralTex('leather', 2.0, 2.0),
-  paper:   makeProceduralTex('paper', 2.5, 2.5),
+  cork:      makeProceduralTex('cork', 1.4, 1.4),
+  wood:      makeProceduralTex('wood', 1.2, 1.2),
+  plaster:   makeProceduralTex('plaster', 0.8, 0.8),
+  leather:   makeProceduralTex('leather', 2.0, 2.0),
+  navyCloth: makeProceduralTex('navyCloth', 3.0, 3.0),
+  paper:     makeProceduralTex('paper', 2.5, 2.5),
 };
 
 function ensureBoxUVs(obj) {
@@ -140,8 +154,8 @@ const MAT_RULES = [
   [/Wall_|Ceiling/i,   { tex: TEX.plaster, bump: 0.015, rough: 0.92, metal: 0.0 }],
   [/Floor|Timber|Beam|Baseboard|Desk_Top|Underframe|Drawer_Body|Drawer_Front|Desk_Leg|Shelf_|Chair_Arm|Magnifier_Handle/i,
                        { tex: TEX.wood,    bump: 0.012, rough: 0.48, metal: 0.0 }],
-  [/Blotter|Cushion|Diary_Cover/i,
-                       { tex: TEX.leather, bump: 0.015, rough: 0.58, metal: 0.0 }],
+  [/Diary_Cover/i,     { tex: TEX.navyCloth, bump: 0.018, rough: 0.68, metal: 0.0 }],
+  [/Blotter|Cushion/i, { tex: TEX.leather,   bump: 0.015, rough: 0.58, metal: 0.0 }],
   [/Diary_Block/i,     { tex: TEX.paper,   bump: 0.004, rough: 0.85, metal: 0.0 }],
   [/Diary_Wire/i,      { hex: 0x181a20,    rough: 0.26, metal: 0.92 }],
   [/Shade/i,           { hex: 0x0d4a26,    rough: 0.18, metal: 0.0 }],
@@ -191,7 +205,17 @@ function goToPreset(key) {
   diaryControls.classList.toggle('hidden', !inDiary);
   diaryControls.setAttribute('aria-hidden', String(!inDiary));
   if (inDiary) {
-    readoutEl.textContent = 'TAP PAGE OR ARROWS TO TURN · ← BACK TO EXIT';
+    readoutEl.textContent = 'TAP PAGE OR ARROWS TO TURN · ← BACK TO CLOSE';
+    if (coverAction) {
+      coverAction.paused = false;
+      coverAction.timeScale = 1;
+      coverAction.play();
+    }
+  } else if (coverAction && coverAction.time > 0) {
+    if (pageTurned) turnPage(false);
+    coverAction.paused = false;
+    coverAction.timeScale = -1;
+    coverAction.play();
   }
 }
 
@@ -200,8 +224,9 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && currentMode !== 'wide') goToPreset('wide');
 });
 
-// 3D Skeletal Page-Turn Animation State
+// 3D Skeletal Cover & Page-Turn Animation State
 let mixer = null;
+let coverAction = null;
 let pageTurnAction = null;
 let pageTurned = false;
 
@@ -272,10 +297,19 @@ loader.load(
 
     if (gltf.animations && gltf.animations.length > 0) {
       mixer = new THREE.AnimationMixer(gltf.scene);
-      const clip = gltf.animations.find(a => /Diary/i.test(a.name)) || gltf.animations[0];
-      pageTurnAction = mixer.clipAction(clip);
-      pageTurnAction.setLoop(THREE.LoopOnce);
-      pageTurnAction.clampWhenFinished = true;
+      const coverClip = gltf.animations.find(a => /Cover/i.test(a.name));
+      if (coverClip) {
+        coverAction = mixer.clipAction(coverClip);
+        coverAction.setLoop(THREE.LoopOnce);
+        coverAction.clampWhenFinished = true;
+        coverAction.time = 0; // Start closed!
+      }
+      const turnClip = gltf.animations.find(a => /Turn_Page/i.test(a.name)) || gltf.animations[0];
+      if (turnClip && turnClip !== coverClip) {
+        pageTurnAction = mixer.clipAction(turnClip);
+        pageTurnAction.setLoop(THREE.LoopOnce);
+        pageTurnAction.clampWhenFinished = true;
+      }
       updatePageUI();
     }
 
