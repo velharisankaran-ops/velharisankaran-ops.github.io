@@ -22,14 +22,18 @@ tailwind.config = {
 };
 </script>
 <style>
-body { background-color: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+body { background-color: #f1f5f9; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+@media print {
+    body { background: #fff !important; }
+    header, #admin-toolbar, #card-recent { display: none !important; }
+}
 </style>
 </head>
-<body class="min-h-screen pb-24 antialiased">
+<body class="min-h-screen pb-16 antialiased">
 
 <!-- Top Header -->
-<header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-<div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
+<div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-2">
 <div class="flex items-center gap-2.5 min-w-0">
 <a href="../index.html" class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 shrink-0" title="Back to Portfolio">
 <span class="material-symbols-outlined text-[18px]">arrow_back</span>
@@ -59,13 +63,13 @@ body { background-color: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: t
 </div>
 </header>
 
-<main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 space-y-5">
+<main class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-4 sm:pt-6 space-y-4 sm:space-y-5">
 
-<!-- Admin Sync Toolbar (Visible when unlocked) -->
-<section id="admin-toolbar" class="hidden bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+<!-- Admin Sync Toolbar -->
+<section id="admin-toolbar" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
 <div class="flex items-center gap-2 text-amber-900 font-medium">
 <span class="material-symbols-outlined text-[16px] text-amber-600">edit_note</span>
-<span>Admin mode active — changes save to this browser. Export JSON to sync to GitHub.</span>
+<span>Admin mode active — edits save to this browser. Export JSON to sync to GitHub.</span>
 </div>
 <div class="flex flex-wrap items-center gap-1.5">
 <button type="button" onclick="exportJSON()" class="px-2.5 py-1 rounded-md bg-white border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100 cursor-pointer">Download JSON</button>
@@ -74,46 +78,69 @@ body { background-color: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: t
 </div>
 </section>
 
-<!-- Top KPI Strip -->
-<section class="grid grid-cols-3 gap-2.5 sm:gap-4">
-<div class="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4">
-<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block">Assets</span>
-<span id="kpi-assets" class="font-mono text-sm sm:text-lg font-extrabold text-emerald-700 mt-1 block truncate">₹0</span>
+<!-- Top KPI Cards (Exact summary.php layout) -->
+<section class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+<!-- Total Assets -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Total Assets</p>
+<h3 id="kpi-assets" class="text-sm sm:text-xl font-bold font-mono text-emerald-600 whitespace-nowrap tracking-tight">₹0.00</h3>
 </div>
-<div class="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4">
-<span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 block">Liabilities</span>
-<span id="kpi-liabilities" class="font-mono text-sm sm:text-lg font-extrabold text-rose-700 mt-1 block truncate">₹0</span>
+<div class="hidden sm:flex w-10 h-10 bg-emerald-50 rounded-xl items-center justify-center text-emerald-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
 </div>
-<div class="bg-white border border-slate-200/80 rounded-xl p-3 sm:p-4">
-<span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Net Worth</span>
-<span id="kpi-net" class="font-mono text-sm sm:text-lg font-extrabold text-slate-900 mt-1 block truncate">₹0</span>
+</div>
+<!-- Total Liabilities -->
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Total Liabilities</p>
+<h3 id="kpi-liabilities" class="text-sm sm:text-xl font-bold font-mono text-rose-600 whitespace-nowrap tracking-tight">₹0.00</h3>
+</div>
+<div class="hidden sm:flex w-10 h-10 bg-rose-50 rounded-xl items-center justify-center text-rose-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">trending_down</span>
+</div>
+</div>
+<!-- Net Worth Hero Card -->
+<div class="col-span-2 md:col-span-1 bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl shadow-lg border border-slate-700/50 p-3.5 sm:p-4 flex items-center justify-between relative overflow-hidden">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-white/5 rounded-full blur-xl"></div>
+<div class="relative z-10 min-w-0">
+<p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">Net Worth</p>
+<h3 id="kpi-net" class="text-lg sm:text-2xl font-bold font-mono text-emerald-400 tracking-tight whitespace-nowrap">₹0.00</h3>
+</div>
+<div id="kpi-net-icon" class="relative z-10 w-9 h-9 sm:w-10 sm:h-10 bg-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center border border-emerald-500/20 shrink-0">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+</div>
 </div>
 </section>
 
-<!-- Assets & Liabilities 2-Column Layout -->
-<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
-<!-- Left Column: Liquid + Invested -->
-<div class="space-y-4">
+<!-- TOP ROW: Assets (Left) & Liabilities (Right) -->
+<section class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-5 items-start">
+<!-- Left Column: Current & Invested Accounts -->
+<div class="space-y-4 sm:space-y-5">
 <div id="card-liquid"></div>
 <div id="card-invested"></div>
 </div>
-<!-- Right Column: Loans + Credit Cards -->
-<div class="space-y-4">
+<!-- Right Column: Loans, Credit Cards & Combined Banner -->
+<div class="space-y-4 sm:space-y-5">
 <div id="card-loans"></div>
 <div id="card-cc"></div>
+<div class="bg-slate-900 text-white rounded-xl sm:rounded-lg px-3.5 sm:px-4 py-2.5 flex justify-between items-center gap-2 shadow-sm">
+<span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300">Total Liabilities (Loans + CC)</span>
+<span id="total-loans-cc" class="font-mono text-xs sm:text-sm font-bold text-rose-400 whitespace-nowrap">₹0.00</span>
+</div>
 </div>
 </section>
 
-<!-- Receivables & Payables -->
-<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
-<div id="card-lended"></div>
-<div id="card-borrowed"></div>
-</section>
-
-<!-- Income & Expenses -->
-<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-start">
+<!-- MIDDLE ROW: Income & Expenses (Left), Lended & Borrowings (Right) -->
+<section class="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-5 items-start">
+<div class="space-y-4 sm:space-y-5">
 <div id="card-income"></div>
 <div id="card-expense"></div>
+</div>
+<div class="space-y-4 sm:space-y-5">
+<div id="card-lended"></div>
+<div id="card-borrowed"></div>
+</div>
 </section>
 
 <!-- Recent Transactions -->
@@ -191,7 +218,7 @@ body { background-color: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: t
 <div>
 <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-1">Category</label>
 <select id="f-category" class="w-full rounded-lg border-slate-200 text-xs">
-<option value="Expense">Expense</option>
+<option value="Expenses">Expenses</option>
 <option value="Income">Income</option>
 <option value="Transfer">Transfer</option>
 <option value="Assets">Assets</option>
@@ -226,22 +253,28 @@ let db = { updated_at: '', accounts: [], transactions: [] };
 let isAdmin = sessionStorage.getItem('vs_admin_unlocked') === '1';
 let showZero = false;
 
-function toggleZero() {
-    showZero = !showZero;
-    const btn = document.getElementById('zero-btn');
-    const lbl = document.getElementById('zero-label');
-    lbl.textContent = showZero ? 'Hide ₹0' : 'Show ₹0';
-    btn.className = showZero
-        ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-900 bg-slate-900 text-white text-xs font-semibold cursor-pointer'
-        : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-semibold cursor-pointer';
-    renderAll();
-}
+const THEMES = {
+    emerald: { headerBg: 'bg-slate-50/50', footBg: 'bg-emerald-50/60', footText: 'text-emerald-900', footSub: 'text-emerald-700', footBal: 'text-emerald-800', valClass: 'text-slate-900', dot: '' },
+    rose: { headerBg: 'bg-slate-50/50', footBg: 'bg-rose-50/60', footText: 'text-rose-900', footSub: 'text-rose-700', footBal: 'text-rose-800', valClass: 'text-rose-600', dot: '' },
+    'rose-dot': { headerBg: 'bg-rose-50/40', footBg: 'bg-rose-50/60', footText: 'text-rose-900', footSub: 'text-rose-700', footBal: 'text-rose-800', valClass: 'text-rose-600', dot: '<span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>' },
+    blue: { headerBg: 'bg-slate-50/50', footBg: 'bg-blue-50/60', footText: 'text-blue-900', footSub: 'text-blue-700', footBal: 'text-blue-800', valClass: 'text-slate-900', dot: '' }
+};
 
 function fmtINR(num) {
     const val = Number(num) || 0;
     const sign = val < 0 ? '-' : '';
     const abs = Math.abs(val);
     return sign + '₹' + abs.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function toggleZero() {
+    showZero = !showZero;
+    const btn = document.getElementById('zero-btn');
+    document.getElementById('zero-label').textContent = showZero ? 'Hide ₹0' : 'Show ₹0';
+    btn.className = showZero
+        ? 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-900 bg-slate-900 text-white text-xs font-semibold cursor-pointer'
+        : 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 text-xs font-semibold cursor-pointer';
+    renderAll();
 }
 
 function updateAdminUI() {
@@ -251,36 +284,27 @@ function updateAdminUI() {
     const icon = document.getElementById('admin-icon');
     const label = document.getElementById('admin-label');
     if (isAdmin) {
-        addBtn.classList.remove('hidden');
-        addBtn.classList.add('inline-flex');
+        addBtn.classList.remove('hidden'); addBtn.classList.add('inline-flex');
         toolbar.classList.remove('hidden');
         badge.textContent = 'Admin';
         badge.className = 'px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[9px] font-mono font-semibold uppercase shrink-0';
-        icon.textContent = 'lock_open';
-        label.textContent = 'Lock';
+        icon.textContent = 'lock_open'; label.textContent = 'Lock';
     } else {
-        addBtn.classList.add('hidden');
-        addBtn.classList.remove('inline-flex');
+        addBtn.classList.add('hidden'); addBtn.classList.remove('inline-flex');
         toolbar.classList.add('hidden');
         badge.textContent = 'View';
         badge.className = 'px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-mono font-semibold uppercase shrink-0';
-        icon.textContent = 'lock';
-        label.textContent = 'Admin';
+        icon.textContent = 'lock'; label.textContent = 'Admin';
     }
 }
 
 function toggleAdmin() {
     if (isAdmin) {
-        isAdmin = false;
-        sessionStorage.removeItem('vs_admin_unlocked');
-        updateAdminUI();
-        return;
+        isAdmin = false; sessionStorage.removeItem('vs_admin_unlocked'); updateAdminUI(); return;
     }
     const pin = prompt('Enter Admin PIN (default: 2026):');
     if (pin === ADMIN_PIN) {
-        isAdmin = true;
-        sessionStorage.setItem('vs_admin_unlocked', '1');
-        updateAdminUI();
+        isAdmin = true; sessionStorage.setItem('vs_admin_unlocked', '1'); updateAdminUI();
     } else if (pin !== null) {
         alert('Incorrect PIN.');
     }
@@ -313,44 +337,128 @@ function saveLocal() {
     renderAll();
 }
 
-function renderCard(targetId, title, subtitle, rows, contextType, totalVal, totalColorClass, isLiability) {
-    const el = document.getElementById(targetId);
-    const visibleRows = showZero ? rows : rows.filter(r => Math.abs(r.balance) >= 0.5);
-    const mobileRows = visibleRows.length ? visibleRows.map(r => `
-        <div onclick="openTxModal('${contextType}', '${encodeURIComponent(r.name)}')" class="px-3.5 py-2.5 hover:bg-slate-50 active:bg-slate-100 cursor-pointer flex items-center justify-between gap-3">
-            <div class="min-w-0">
-                <p class="text-xs font-semibold text-slate-800 truncate">${r.name}</p>
-                <p class="text-[10px] font-mono text-slate-400">${isLiability ? `Dr ${fmtINR(r.col3)} • Repaid ${fmtINR(r.col2)}` : `Cr ${fmtINR(r.col2)} • Dr ${fmtINR(r.col3)}`}</p>
-            </div>
-            <span class="font-mono text-xs font-bold ${r.balance < 0 ? 'text-rose-600' : 'text-slate-900'} shrink-0">${fmtINR(r.balance)}</span>
-        </div>
-    `).join('') : `<div class="p-4 text-center text-xs text-slate-400">No active non-zero entries</div>`;
+function renderPivotCard(targetId, title, subtitle, col1Label, col2Label, col3Label, col4Label, rows, contextType, themeName, emptyMsg = 'No records found.') {
+    const t = THEMES[themeName] || THEMES.emerald;
+    const visible = showZero ? rows : rows.filter(r => Math.abs(r.col4) >= 0.5);
+    let sum2 = 0, sum3 = 0, sum4 = 0;
+    rows.forEach(r => { sum2 += r.col2; sum3 += r.col3; sum4 += r.col4; });
 
-    el.innerHTML = `
-        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-xs">
-            <div class="px-3.5 py-2.5 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-xs font-bold text-slate-900">${title}</h2>
-                    <p class="text-[10px] text-slate-400">${subtitle}</p>
-                </div>
-                <span class="font-mono text-xs font-extrabold ${totalColorClass}">${fmtINR(totalVal)}</span>
+    const mobileHtml = visible.length ? visible.map(r => {
+        const balColor = (r.col4 > 0 && (themeName === 'rose' || themeName === 'rose-dot')) ? t.valClass : 'text-slate-900';
+        const balStr = (r.dashOnZero && Math.abs(r.col4) < 0.01) ? '-' : fmtINR(r.col4);
+        return `
+        <div class="px-3.5 py-2.5 active:bg-slate-50 cursor-pointer transition-colors" onclick="openTxModal('${contextType}', '${encodeURIComponent(r.name)}')">
+            <div class="flex items-start justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-800 leading-snug">${r.name}</span>
+                <span class="font-mono text-xs font-bold whitespace-nowrap shrink-0 ${balColor}">${balStr}</span>
             </div>
-            <div class="divide-y divide-slate-100">${mobileRows}</div>
+            <div class="flex items-center justify-between mt-1 text-[10px] font-mono text-slate-500">
+                <span>${col2Label}: ${fmtINR(r.col2)}</span>
+                <span>${col3Label}: ${fmtINR(r.col3)}</span>
+            </div>
+        </div>`;
+    }).join('') : `<div class="px-3.5 py-4 text-center text-xs text-slate-400 italic">${emptyMsg}</div>`;
+
+    const desktopHtml = visible.length ? visible.map(r => {
+        const balColor = (r.col4 > 0 && (themeName === 'rose' || themeName === 'rose-dot')) ? t.valClass : 'text-slate-900';
+        const balStr = (r.dashOnZero && Math.abs(r.col4) < 0.01) ? '-' : fmtINR(r.col4);
+        return `
+        <tr class="hover:bg-slate-50 cursor-pointer transition-colors" onclick="openTxModal('${contextType}', '${encodeURIComponent(r.name)}')">
+            <td class="px-4 py-1.5 font-medium text-slate-800">${r.name}</td>
+            <td class="px-4 py-1.5 text-right font-mono text-[11px] whitespace-nowrap">${fmtINR(r.col2)}</td>
+            <td class="px-4 py-1.5 text-right font-mono text-[11px] whitespace-nowrap">${fmtINR(r.col3)}</td>
+            <td class="px-4 py-1.5 text-right font-mono text-[11px] font-bold whitespace-nowrap ${balColor}">${balStr}</td>
+        </tr>`;
+    }).join('') : `<tr><td colspan="4" class="px-4 py-3 text-center text-slate-400 italic">${emptyMsg}</td></tr>`;
+
+    document.getElementById(targetId).innerHTML = `
+    <div class="bg-white rounded-xl sm:rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-3.5 sm:px-4 py-2.5 sm:py-2 border-b border-slate-200 ${t.headerBg} flex justify-between items-center gap-2">
+            <h2 class="text-xs font-bold text-slate-800 flex items-center gap-1.5 flex-wrap">
+                ${t.dot}
+                <span>${title}</span>
+                ${subtitle ? `<span class="text-[10px] font-medium text-slate-500">${subtitle}</span>` : ''}
+            </h2>
         </div>
-    `;
+        <!-- Mobile -->
+        <div class="sm:hidden divide-y divide-slate-100">
+            ${mobileHtml}
+            <div class="px-3.5 py-2.5 ${t.footBg} border-t border-slate-200">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold ${t.footText}">Grand Total</span>
+                    <span class="font-mono text-xs font-bold ${t.footBal}">${fmtINR(sum4)}</span>
+                </div>
+                <div class="flex items-center justify-between mt-0.5 text-[10px] font-mono font-semibold ${t.footSub}">
+                    <span>${col2Label}: ${fmtINR(sum2)}</span>
+                    <span>${col3Label}: ${fmtINR(sum3)}</span>
+                </div>
+            </div>
+        </div>
+        <!-- Desktop -->
+        <div class="overflow-x-auto">
+            <table class="hidden sm:table w-full text-left text-xs">
+                <thead>
+                    <tr>
+                        <th class="px-4 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">${col1Label}</th>
+                        <th class="px-4 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right border-b border-slate-200">${col2Label}</th>
+                        <th class="px-4 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right border-b border-slate-200">${col3Label}</th>
+                        <th class="px-4 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right border-b border-slate-200">${col4Label}</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700">${desktopHtml}</tbody>
+                <tfoot class="${t.footBg} border-t border-slate-200">
+                    <tr>
+                        <td class="px-4 py-2 font-bold ${t.footText}">Grand Total</td>
+                        <td class="px-4 py-2 font-mono text-[11px] font-bold ${t.footSub} text-right whitespace-nowrap">${fmtINR(sum2)}</td>
+                        <td class="px-4 py-2 font-mono text-[11px] font-bold ${t.footSub} text-right whitespace-nowrap">${fmtINR(sum3)}</td>
+                        <td class="px-4 py-2 font-mono text-[11px] font-bold ${t.footBal} text-right whitespace-nowrap">${fmtINR(sum4)}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>`;
+}
+
+function renderSimpleCard(targetId, title, col2Label, rows, contextType) {
+    const visible = showZero ? rows : rows.filter(r => Math.abs(r.total) >= 0.5);
+    const total = rows.reduce((s, r) => s + r.total, 0);
+    const rowsHtml = visible.length ? visible.map(r => `
+        <tr class="hover:bg-slate-50 active:bg-slate-100 cursor-pointer transition-colors" onclick="openTxModal('${contextType}', '${encodeURIComponent(r.name)}')">
+            <td class="px-3.5 sm:px-4 py-2 sm:py-1.5 font-medium">${r.name}</td>
+            <td class="px-3.5 sm:px-4 py-2 sm:py-1.5 text-right font-mono text-[11px] font-semibold whitespace-nowrap">${fmtINR(r.total)}</td>
+        </tr>
+    `).join('') : `<tr><td colspan="2" class="px-4 py-3 text-center text-slate-400 italic">No entries</td></tr>`;
+
+    document.getElementById(targetId).innerHTML = `
+    <div class="bg-white rounded-xl sm:rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-3.5 sm:px-4 py-2.5 sm:py-2 border-b border-slate-200 bg-slate-50/50 flex justify-between items-center">
+            <h2 class="text-xs font-bold text-slate-800">${title}</h2>
+        </div>
+        <table class="w-full text-left text-xs">
+            <thead>
+                <tr>
+                    <th class="px-3.5 sm:px-4 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200">Category</th>
+                    <th class="px-3.5 sm:px-4 py-2 text-[10px] font-bold text-slate-500 uppercase tracking-wider text-right border-b border-slate-200">${col2Label}</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">${rowsHtml}</tbody>
+            <tfoot class="bg-slate-100/60 border-t border-slate-200">
+                <tr>
+                    <td class="px-3.5 sm:px-4 py-2 font-bold text-slate-800">Grand Total</td>
+                    <td class="px-3.5 sm:px-4 py-2 font-mono text-[11px] font-bold text-slate-900 text-right whitespace-nowrap">${fmtINR(total)}</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>`;
 }
 
 function renderAll() {
     const accCat = {};
     db.accounts.forEach(a => { accCat[a.name] = a.category; });
-
     const accTotals = {};
     db.accounts.forEach(a => { accTotals[a.name] = { cr: 0, dr: 0 }; });
 
-    const incMap = {};
-    const expMap = {};
-    const lendedMap = {};
-    const borrowedMap = {};
+    const incMap = {}, expMap = {}, lendedMap = {}, borrowedMap = {};
 
     db.transactions.forEach(t => {
         if (t.account) {
@@ -359,7 +467,7 @@ function renderAll() {
             else accTotals[t.account].dr += t.amount;
         }
         const cat = (t.category || '').toLowerCase();
-        const sub = t.subcategory || 'General';
+        const sub = t.subcategory || 'Uncategorized';
         const subsub = t.sub_subcategory || '';
 
         if (cat === 'income' && t.type === 'Credit') {
@@ -385,44 +493,37 @@ function renderAll() {
         const d = accTotals[name];
         if (c === 'Loan Account') {
             const bal = d.dr - d.cr;
-            if (Math.abs(bal) > 0.01 || d.dr > 0) {
-                loanTotal += bal;
-                loanRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
-            }
+            loanTotal += bal;
+            loanRows.push({ name, col2: d.dr, col3: d.cr, col4: bal });
         } else if (c === 'Credit Card') {
             const bal = d.dr - d.cr;
-            if (Math.abs(bal) > 0.01 || d.dr > 0) {
-                ccTotal += bal;
-                ccRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
-            }
+            ccTotal += bal;
+            ccRows.push({ name, col2: d.dr, col3: d.cr, col4: bal });
         } else if (c === 'Investment') {
             const bal = d.cr - d.dr;
             investedTotal += bal;
-            investedRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
+            investedRows.push({ name, col2: d.cr, col3: d.dr, col4: bal });
         } else {
             const bal = d.cr - d.dr;
             liquidTotal += bal;
-            liquidRows.push({ name, col2: d.cr, col3: d.dr, balance: bal });
+            liquidRows.push({ name, col2: d.cr, col3: d.dr, col4: bal });
         }
     });
 
     const lendedRows = Object.keys(lendedMap).sort().map(k => {
         const d = lendedMap[k];
-        return { name: k, col2: d.cr, col3: d.dr, balance: d.dr - d.cr };
+        return { name: k, col2: d.dr, col3: d.cr, col4: d.dr - d.cr, dashOnZero: true };
     });
-    const lendedTotal = lendedRows.reduce((s, r) => s + r.balance, 0);
+    const lendedTotal = lendedRows.reduce((s, r) => s + r.col4, 0);
 
     const borrowedRows = Object.keys(borrowedMap).sort().map(k => {
         const d = borrowedMap[k];
-        return { name: k, col2: d.cr, col3: d.dr, balance: d.cr - d.dr };
+        return { name: k, col2: d.cr, col3: d.dr, col4: d.cr - d.dr, dashOnZero: true };
     });
-    const borrowedTotal = borrowedRows.reduce((s, r) => s + r.balance, 0);
+    const borrowedTotal = borrowedRows.reduce((s, r) => s + r.col4, 0);
 
-    const incRows = Object.keys(incMap).sort().map(k => ({ name: k, col2: incMap[k], col3: 0, balance: incMap[k] }));
-    const incTotal = incRows.reduce((s, r) => s + r.balance, 0);
-
-    const expRows = Object.keys(expMap).sort().map(k => ({ name: k, col2: 0, col3: expMap[k], balance: expMap[k] }));
-    const expTotal = expRows.reduce((s, r) => s + r.balance, 0);
+    const incRows = Object.keys(incMap).sort().map(k => ({ name: k, total: incMap[k] }));
+    const expRows = Object.keys(expMap).sort().map(k => ({ name: k, total: expMap[k] }));
 
     const totalAssets = liquidTotal + investedTotal + lendedTotal;
     const totalLiab = loanTotal + ccTotal + borrowedTotal;
@@ -430,42 +531,42 @@ function renderAll() {
 
     document.getElementById('kpi-assets').textContent = fmtINR(totalAssets);
     document.getElementById('kpi-liabilities').textContent = fmtINR(totalLiab);
-    const netEl = document.getElementById('kpi-net');
-    netEl.textContent = fmtINR(netWorth);
-    netEl.className = `font-mono text-sm sm:text-lg font-extrabold mt-1 block truncate ${netWorth >= 0 ? 'text-emerald-700' : 'text-rose-700'}`;
+    document.getElementById('total-loans-cc').textContent = fmtINR(loanTotal + ccTotal);
 
-    renderCard('card-liquid', 'Current Accounts', 'Liquid & Cash', liquidRows, 'account', liquidTotal, 'text-emerald-700', false);
-    renderCard('card-invested', 'Invested Accounts', 'Fixed & Locked', investedRows, 'account', investedTotal, 'text-emerald-700', false);
-    renderCard('card-loans', 'Loan Accounts', 'Term Loans & EMIs', loanRows, 'account', loanTotal, 'text-rose-700', true);
-    renderCard('card-cc', 'Credit Cards', 'Payable Balances', ccRows, 'account', ccTotal, 'text-rose-700', true);
-    renderCard('card-lended', 'Lended Money', 'Receivables', lendedRows, 'lended', lendedTotal, 'text-slate-900', false);
-    renderCard('card-borrowed', 'Personal Borrowings', 'Payables', borrowedRows, 'borrowed', borrowedTotal, 'text-rose-700', true);
-    renderCard('card-income', 'Income', 'By Category', incRows, 'income', incTotal, 'text-emerald-700', false);
-    renderCard('card-expense', 'Expenses', 'By Category', expRows, 'expense', expTotal, 'text-rose-700', true);
+    const netEl = document.getElementById('kpi-net');
+    const netIcon = document.getElementById('kpi-net-icon');
+    netEl.textContent = fmtINR(netWorth);
+    netEl.className = `text-lg sm:text-2xl font-bold font-mono tracking-tight whitespace-nowrap ${netWorth >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+    netIcon.className = `relative z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center border shrink-0 ${netWorth >= 0 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/20 text-rose-400 border-rose-500/20'}`;
+
+    renderPivotCard('card-liquid', 'Current Accounts', '(Liquid / Available)', 'Account Type', 'Credit', 'Debit', 'Balance', liquidRows, 'account', 'emerald');
+    renderPivotCard('card-invested', 'Invested Accounts', '(Fixed / Locked)', 'Account Type', 'Credit', 'Debit', 'Balance', investedRows, 'account', 'emerald');
+    renderPivotCard('card-loans', 'Loan Accounts', '(Term Loans & EMIs)', 'Loan Account', 'Disbursed (Dr)', 'Repaid (Cr)', 'Outstanding', loanRows, 'account', 'rose');
+    renderPivotCard('card-cc', 'Credit Cards', '(Revolving Credit & Lines)', 'Credit Card Account', 'Spend (Dr)', 'Paid (Cr)', 'Payable', ccRows, 'account', 'rose');
+    renderPivotCard('card-lended', 'Lended Money', '(Receivables)', 'Borrower', 'Debit', 'Credit', 'Balance', lendedRows, 'lended', 'blue');
+    renderPivotCard('card-borrowed', 'Personal Borrowings', '(Payables)', 'Lender', 'Borrowed', 'Repaid', 'Balance Owed', borrowedRows, 'borrowed', 'rose-dot');
+
+    renderSimpleCard('card-income', 'Income Overview', 'Total Credit', incRows, 'income');
+    renderSimpleCard('card-expense', 'Expense Overview', 'Total Debit', expRows, 'expense');
 
     const recent = [...db.transactions].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 15);
     document.getElementById('card-recent').innerHTML = `
-        <div class="bg-white border border-slate-200/80 rounded-xl overflow-hidden shadow-xs">
-            <div class="px-3.5 py-2.5 bg-slate-50/70 border-b border-slate-100 flex items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-xs font-bold text-slate-900">Recent Transactions</h2>
-                    <p class="text-[10px] text-slate-400">Latest 15 entries</p>
-                </div>
-                <span class="font-mono text-[10px] text-slate-400">${db.transactions.length} total</span>
-            </div>
-            <div class="divide-y divide-slate-100">
-                ${recent.map(t => `
-                    <div class="px-3.5 py-2.5 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="text-xs font-semibold text-slate-800 truncate">${t.particulars || t.subcategory || t.category || 'Transaction'}</p>
-                            <p class="text-[10px] font-mono text-slate-400 truncate">${t.date} • ${t.account}${t.subcategory ? ' • ' + t.subcategory : ''}</p>
-                        </div>
-                        <span class="font-mono text-xs font-bold ${t.type === 'Credit' ? 'text-emerald-700' : 'text-rose-700'} shrink-0">${t.type === 'Credit' ? '+' : '-'}${fmtINR(t.amount)}</span>
-                    </div>
-                `).join('')}
-            </div>
+    <div class="bg-white rounded-xl sm:rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-3.5 sm:px-4 py-2.5 sm:py-2 border-b border-slate-200 bg-slate-50/50 flex justify-between items-center">
+            <h2 class="text-xs font-bold text-slate-800">Recent Transactions <span class="text-[10px] font-medium text-slate-500">(Latest 15 of ${db.transactions.length})</span></h2>
         </div>
-    `;
+        <div class="divide-y divide-slate-100">
+            ${recent.map(t => `
+                <div class="px-3.5 sm:px-4 py-2 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-xs font-semibold text-slate-800 truncate">${t.particulars || t.subcategory || t.category || 'Transaction'}</p>
+                        <p class="text-[10px] font-mono text-slate-400 truncate">${t.date} • ${t.account}${t.subcategory ? ' • ' + t.subcategory : ''}</p>
+                    </div>
+                    <span class="font-mono text-xs font-bold ${t.type === 'Credit' ? 'text-emerald-600' : 'text-rose-600'} shrink-0">${t.type === 'Credit' ? '+' : '-'}${fmtINR(t.amount)}</span>
+                </div>
+            `).join('')}
+        </div>
+    </div>`;
 }
 
 function openTxModal(contextType, encodedName) {
@@ -474,8 +575,8 @@ function openTxModal(contextType, encodedName) {
     if (contextType === 'account') list = db.transactions.filter(t => t.account === name);
     else if (contextType === 'lended') list = db.transactions.filter(t => t.sub_subcategory === name && t.subcategory === 'Lent to Others');
     else if (contextType === 'borrowed') list = db.transactions.filter(t => t.sub_subcategory === name && (t.subcategory || '').indexOf('Personal Borrowing') === 0);
-    else if (contextType === 'income') list = db.transactions.filter(t => (t.category || '').toLowerCase() === 'income' && (t.subcategory || 'General') === name);
-    else if (contextType === 'expense') list = db.transactions.filter(t => ((t.category || '').toLowerCase() === 'expense' || (t.category || '').toLowerCase() === 'expenses') && (t.subcategory || 'General') === name);
+    else if (contextType === 'income') list = db.transactions.filter(t => (t.category || '').toLowerCase() === 'income' && (t.subcategory || 'Uncategorized') === name);
+    else if (contextType === 'expense') list = db.transactions.filter(t => ((t.category || '').toLowerCase() === 'expense' || (t.category || '').toLowerCase() === 'expenses') && (t.subcategory || 'Uncategorized') === name);
 
     list.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     document.getElementById('tx-modal-title').textContent = name;
@@ -489,7 +590,7 @@ function openTxModal(contextType, encodedName) {
                 <p class="text-[10px] font-mono text-slate-400">${t.date} • ${t.account} ${t.subcategory ? '• ' + t.subcategory : ''}</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <span class="font-mono text-xs font-bold ${t.type === 'Credit' ? 'text-emerald-700' : 'text-rose-700'}">
+                <span class="font-mono text-xs font-bold ${t.type === 'Credit' ? 'text-emerald-600' : 'text-rose-600'}">
                     ${t.type === 'Credit' ? '+' : '-'}${fmtINR(t.amount)}
                 </span>
                 ${isAdmin ? `<button type="button" onclick="deleteTx('${t.id}', '${contextType}', '${encodedName}')" class="text-slate-400 hover:text-rose-600 cursor-pointer" title="Delete"><span class="material-symbols-outlined text-[15px]">delete</span></button>` : ''}
@@ -498,14 +599,12 @@ function openTxModal(contextType, encodedName) {
     `).join('') : '<p class="py-6 text-center text-xs text-slate-400">No transactions found.</p>';
 
     const modal = document.getElementById('tx-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+    modal.classList.remove('hidden'); modal.classList.add('flex');
 }
 
 function closeTxModal() {
     const modal = document.getElementById('tx-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+    modal.classList.add('hidden'); modal.classList.remove('flex');
 }
 
 function deleteTx(id, contextType, encodedName) {
@@ -522,14 +621,12 @@ function openAddModal() {
     sel.innerHTML = names.map(n => `<option value="${n}">${n}</option>`).join('') + `<option value="__NEW__">+ Add New Account...</option>`;
     toggleNewAccount(sel.value);
     const modal = document.getElementById('add-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+    modal.classList.remove('hidden'); modal.classList.add('flex');
 }
 
 function closeAddModal() {
     const modal = document.getElementById('add-modal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+    modal.classList.add('hidden'); modal.classList.remove('flex');
 }
 
 function toggleNewAccount(val) {
@@ -545,11 +642,9 @@ function saveTransaction(e) {
         accName = document.getElementById('f-new-acc').value.trim();
         const accType = document.getElementById('f-new-cat').value;
         if (!accName) return alert('Enter new account name');
-        if (!db.accounts.find(a => a.name === accName)) {
-            db.accounts.push({ name: accName, category: accType });
-        }
+        if (!db.accounts.find(a => a.name === accName)) db.accounts.push({ name: accName, category: accType });
     }
-    const tx = {
+    db.transactions.push({
         id: 't_' + Date.now(),
         date: document.getElementById('f-date').value,
         type: document.getElementById('f-type').value,
@@ -559,8 +654,7 @@ function saveTransaction(e) {
         subcategory: document.getElementById('f-sub').value.trim(),
         sub_subcategory: document.getElementById('f-subsub').value.trim(),
         particulars: document.getElementById('f-note').value.trim()
-    };
-    db.transactions.push(tx);
+    });
     saveLocal();
     document.getElementById('add-form').reset();
     closeAddModal();
@@ -570,9 +664,7 @@ function exportJSON() {
     const blob = new Blob([JSON.stringify(db)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = url;
-    a.download = 'finances.json';
-    a.click();
+    a.href = url; a.download = 'finances.json'; a.click();
     URL.revokeObjectURL(url);
 }
 
